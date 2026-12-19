@@ -2,7 +2,7 @@ import { db } from "./firebase.js";
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
 
 function setImage(host, className, url, alt) {
-  if (!host || !url) return;
+  if (!host || !url) return null;
   let image = host.querySelector("img." + className);
   if (!image) {
     image = document.createElement("img");
@@ -11,6 +11,7 @@ function setImage(host, className, url, alt) {
   }
   image.src = url;
   image.alt = alt || "TRS FASHION";
+  return image;
 }
 async function applyStoreSettings() {
   try {
@@ -19,10 +20,20 @@ async function applyStoreSettings() {
     const data = snap.data();
     const brand = document.querySelector(".site-header .brand");
     const name = data.siteName || "TRS FASHION";
-    if (brand && data.headerLogo) setImage(brand, "site-header-logo", data.headerLogo, name);
-    else if (brand && data.siteName) brand.textContent = name;
+    if (brand && data.headerLogo) {
+      brand.textContent = "";
+      setImage(brand, "site-header-logo", data.headerLogo, name);
+    } else if (brand && data.siteName) {
+      brand.textContent = name;
+    }
     if (data.siteName) document.title = document.title.replace("TRS FASHION", name);
-    if (data.footerLogo) setImage(document.querySelector(".footer-logo-slot"), "site-footer-logo", data.footerLogo, name);
+    if (data.footerLogo) {
+      setImage(document.querySelector(".footer-logo-slot"), "site-footer-logo", data.footerLogo, name);
+      const footerName = document.querySelector(".footer-about");
+      if (footerName) footerName.hidden = true;
+      const copyright = document.querySelector(".footer-bottom > span");
+      if (copyright) copyright.textContent = copyright.textContent.replace(/TRS FASHION/gi, "").replace(/\s{2,}/g, " ").trim();
+    }
     if (data.sidebarLogo) setImage(document.querySelector(".drawer-head"), "site-sidebar-logo", data.sidebarLogo, name);
     if (data.faviconLogo) {
       let icon = document.querySelector('link[rel="icon"]');
