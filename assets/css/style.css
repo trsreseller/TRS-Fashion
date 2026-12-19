@@ -255,3 +255,21 @@ body.modal-open{overflow:hidden}
 @media(max-width:1050px){.category-product-section .product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:700px){.category-product-list{gap:35px}.category-product-heading{margin-bottom:14px}.category-product-section .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:21px 11px}.category-product-section .product-info h3{font-size:13px;min-height:37px}.category-product-section .product-actions{grid-template-columns:1fr 1fr;gap:5px}.category-product-section .product-actions button{min-height:38px;font-size:10.5px;padding:6px 3px}}
 @media(max-width:360px){.category-product-section .product-actions{grid-template-columns:1fr}.category-product-section .product-actions button{font-size:12px}}
+
+
+/* Category page hierarchy */
+.main-category-nav{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 35px;padding:0 0 22px;border-bottom:1px solid var(--line)}
+.main-category-nav a,.subcategory-links a{display:inline-flex;align-items:center;gap:8px;border:1px solid #e5e5e5;background:#fff;padding:9px 15px;font-size:13px;transition:.2s}
+.main-category-nav a:hover,.subcategory-links a:hover{border-color:#111;background:#111;color:#fff}
+.main-category-block{padding:27px 0 38px;border-bottom:1px solid var(--line);scroll-margin-top:90px}
+.main-category-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:17px}
+.main-category-title h2,.category-detail-head h2{font-size:clamp(22px,2.5vw,29px);font-weight:600;margin:0}
+.main-category-title>span{font-size:12px;color:#888;white-space:nowrap}
+.subcategory-links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 23px}
+.subcategory-links a span{font-size:15px}
+.category-products-grid{margin-top:8px}
+.category-detail-head{margin:0 0 25px}
+.category-back-link{display:inline-block;font-size:13px;color:#666;margin-bottom:17px}
+.category-detail-head h2{margin-bottom:5px}
+.category-detail-head p{margin:0;color:#777;font-size:13px}
+@media(max-width:760px){.main-category-nav{gap:7px;margin-bottom:24px}.main-category-nav a,.subcategory-links a{padding:8px 11px;font-size:12px}.main-category-block{padding:23px 0 30px}.main-category-title{margin-bottom:13px}.subcategory-links{gap:7px;margin-bottom:18px}}
