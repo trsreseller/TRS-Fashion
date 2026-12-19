@@ -29,3 +29,83 @@
 
 /* Product gallery preview and remove controls */
 .product-gallery-grid{min-height:72px}.gallery-photo{border-radius:4px}.gallery-photo img{display:block;object-fit:contain;background:#fff}.gallery-photo>button{display:grid;place-items:center;border:1px solid #ddd;border-radius:50%;box-shadow:0 2px 8px #0002;font-size:20px;font-weight:500;line-height:1;z-index:2}.gallery-photo>button:hover{background:#171717;color:#fff;border-color:#171717}.gallery-photo-main{z-index:1}.gallery-photo img[src^="blob:"]{object-fit:contain}.gallery-empty{background:#fcfcfc}
+
+
+/* 2026-12-20 admin responsive layout repair */
+html{scroll-padding-top:76px}
+body{overflow-x:hidden}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #666;outline-offset:2px}
+.app-header{min-width:0}
+.header-right{min-width:0}
+.main-content{min-width:0}
+.page-wrap{width:100%;min-width:0}
+.page-section{min-width:0}
+.data-card,.product-form-card,.builder-card,.category-editor,.category-list-panel{min-width:0}
+.table-scroll{max-width:100%;overscroll-behavior-x:contain}
+.field input,.field select,.field textarea{min-height:42px;border-radius:3px}
+.primary-button,.outline-button,.table-action,.quick-action{border-radius:3px}
+.metric-card,.data-card,.product-form-card,.builder-card,.category-editor,.category-list-panel{box-shadow:0 3px 18px rgba(0,0,0,.025)}
+.product-builder{min-width:0}
+.product-gallery-grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
+.gallery-photo{min-width:0}
+.rich-editor,.rich-code{max-width:100%;overflow-wrap:anywhere}
+.category-admin-layout{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.category-tree-row{min-width:0}
+.category-tree-main{flex:1}
+.category-tree-info{overflow:hidden}
+.category-tree-info strong{overflow-wrap:anywhere}
+@media(max-width:900px){
+ .page-wrap{padding:28px 20px 20px}
+ .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .category-admin-layout{grid-template-columns:1fr}
+ .app-header{padding:0 20px}
+}
+@media(max-width:600px){
+ .app-header{height:62px;padding:0 11px}
+ .brand-lockup{gap:4px}
+ .brand-main{font-size:18px}
+ .brand-sub{font-size:9px;letter-spacing:1.4px}
+ .brand-admin{font-size:7px;letter-spacing:1px}
+ .header-right{gap:4px}
+ .header-logout{font-size:9px;padding:7px 0 7px 3px}
+ .icon-button{width:35px;height:35px;flex:0 0 35px}
+ .page-wrap{padding:22px 12px 18px}
+ .page-heading{gap:10px;flex-wrap:wrap}
+ .page-heading>div{min-width:0;flex:1 1 100%}
+ .page-heading h1{font-size:26px;line-height:1.2}
+ .page-heading p{max-width:none}
+ .page-heading>.primary-button,.page-heading>.outline-button{white-space:normal;min-height:36px}
+ .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .metric-card{padding:12px 10px;min-height:112px}
+ .metric-card>strong{font-size:clamp(18px,5vw,23px);overflow-wrap:anywhere}
+ .metric-top{gap:5px;font-size:8px}
+ .metric-top span{width:22px;height:22px;flex:0 0 22px}
+ .section-heading{align-items:flex-start;gap:8px;flex-wrap:wrap}
+ .quick-actions{grid-template-columns:1fr}
+ .product-form-card,.builder-card,.category-editor{padding:14px}
+ .builder-section-head{gap:10px}
+ .builder-section-head h2{font-size:17px}
+ .product-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .gallery-photo{height:105px}
+ .variant-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .variant-group{padding:10px}
+ .variant-group-title{align-items:flex-end}
+ .variant-image-line{align-items:flex-start}
+ .builder-submit{padding:14px}
+ .builder-submit .form-actions{display:grid;grid-template-columns:1fr 1fr}
+ .category-upload-box{flex-wrap:wrap}
+ .category-tree-row{align-items:flex-start;flex-wrap:wrap}
+ .category-tree-main{width:100%}
+ .category-tree-actions{margin-left:auto}
+ .logo-upload-grid{grid-template-columns:1fr}
+ .slider-upload-preview{height:130px}
+ .notification-popover{right:5px;top:55px;width:calc(100vw - 20px)}
+ .navigation-drawer{width:min(300px,88vw)}
+ .app-footer{gap:8px;flex-wrap:wrap}
+}
+@media(max-width:360px){
+ .brand-admin{display:none}
+ .brand-lockup i{display:none}
+ .metric-grid{grid-template-columns:1fr 1fr}
+ .page-heading>.outline-button,.page-heading>.primary-button{flex:1}
+}
