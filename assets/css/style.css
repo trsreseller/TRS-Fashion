@@ -216,3 +216,15 @@ body.modal-open{overflow:hidden}
 .hero-dot{width:8px;height:8px;border:0;border-radius:50%;padding:0;background:rgba(255,255,255,.65);box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:pointer}
 .hero-dot.active{width:22px;border-radius:8px;background:#fff}
 @media(max-width:700px){.hero-banner{height:var(--slider-height-mobile,190px)}.hero-arrow{width:34px;height:34px;font-size:24px}.hero-arrow-prev{left:9px}.hero-arrow-next{right:9px}.hero-dots{bottom:9px}.hero-slide-copy{left:18px;bottom:16px;max-width:80%}}
+
+/* Square product cards and dual purchase actions */
+.product-image{aspect-ratio:1/1!important}
+.product-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:13px}
+.product-actions .order-button,.product-actions .add-button{display:flex;align-items:center;justify-content:center;min-width:0;min-height:42px;padding:9px 5px;text-align:center;text-decoration:none;font-family:inherit;font-size:clamp(11px,1.2vw,13px);line-height:1.25;white-space:normal}
+.product-actions .order-button{background:#111;color:#fff}
+.product-actions .add-button{background:#fff;color:#111}
+.product-actions .order-button:hover,.product-actions .add-button:hover{background:#333;color:#fff}
+.detail-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.detail-actions button{width:100%;min-height:48px;padding:12px 8px;border:1px solid #111;font:inherit;font-size:14px;cursor:pointer}
+.detail-order{background:#111;color:#fff}.detail-cart{background:#fff;color:#111}
+@media(max-width:380px){.product-actions{gap:5px}.product-actions .order-button,.product-actions .add-button{font-size:10px;padding:8px 3px}.detail-actions{gap:7px}.detail-actions button{font-size:12px}}
