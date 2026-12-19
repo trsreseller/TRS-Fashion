@@ -23,7 +23,23 @@
 <section class="category-section section-wrap" id="categories"><h2 class="section-title">ক্যাটাগরি</h2><div class="category-grid" id="categoryGrid"><div class="loading-state">লোড হচ্ছে...</div></div></section>
 <section class="shop-section section-wrap" id="shop"><div class="section-heading"><h2 class="section-title">সকল পণ্য</h2><div class="shop-tools"><input id="productSearch" type="search" placeholder="পণ্য খুঁজুন" aria-label="পণ্য খুঁজুন"><select id="categoryFilter" aria-label="ক্যাটাগরি নির্বাচন"><option value="">সকল ক্যাটাগরি</option></select></div></div><div class="product-grid" id="productGrid"><div class="loading-state">লোড হচ্ছে...</div></div></section>
 </main>
-<footer class="site-footer" id="contact"><a class="brand" href="./">TRS FASHION</a><p>© <span id="year"></span> TRS Fashion</p></footer>
+<footer class="site-footer" id="contact">
+  <div class="footer-main">
+    <div class="footer-brand-column">
+      <div class="footer-logo-slot" aria-label="TRS Fashion logo এখানে যুক্ত হবে"></div>
+      <p class="footer-about">TRS FASHION</p>
+      <div class="footer-socials" aria-label="সোশ্যাল মিডিয়া">
+        <span class="social-icon" title="Facebook" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-3 0-5 2-5 5v2H6v4h3v5h4v-5h3l1-4h-4V9c0-.7.3-1 1-1z"/></svg></span>
+        <span class="social-icon" title="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></span>
+        <span class="social-icon" title="TikTok" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14 3v11a4 4 0 1 1-4-4c.4 0 .7 0 1 .1V14a1 1 0 1 0 1 1V3h2c.4 2.2 1.8 3.6 4 4v2c-1.6 0-3-.6-4-1.5"/></svg></span>
+      </div>
+    </div>
+    <div class="footer-column"><h3>আমাদের সম্পর্কে</h3><a href="#shop">সকল পণ্য</a><a href="#categories">ক্যাটাগরি</a><a href="privacy.html">প্রাইভেসি পলিসি</a></div>
+    <div class="footer-column"><h3>যোগাযোগ</h3><a href="tel:01926391306">01926391306</a><a href="tel:01886500606">01886500606</a><a href="mailto:trsfashion49@gmail.com">trsfashion49@gmail.com</a><p>Shop No. 51, 3rd Floor by Lift, Dhanmondi Tower, Opposite Rapa Plaza, Dhanmondi 27, Dhaka-1209, Bangladesh.</p></div>
+    <div class="footer-column"><h3>পেমেন্ট পদ্ধতি</h3><div class="payment-method"><span class="cod-mark">COD</span><span>ক্যাশ অন ডেলিভারি</span></div></div>
+  </div>
+  <div class="footer-bottom"><span>© <span id="year"></span> TRS FASHION. সর্বস্বত্ব সংরক্ষিত।</span><a href="privacy.html">প্রাইভেসি পলিসি</a></div>
+</footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="modal-backdrop" id="trackingModal" aria-hidden="true"><section class="modal-panel tracking-panel" role="dialog" aria-modal="true" aria-labelledby="trackingHeading"><div class="modal-head"><h2 id="trackingHeading">আপনার অর্ডার ট্র্যাক করুন</h2><button class="modal-close" data-close="trackingModal" aria-label="বন্ধ করুন">×</button></div><p class="tracking-help">অর্ডার নিশ্চিত হওয়ার পর পাওয়া ট্র্যাকিং নম্বর ও অর্ডারে দেওয়া মোবাইল নম্বর লিখুন।</p><form id="trackingForm"><label class="tracking-label">ট্র্যাকিং নম্বর<input id="trackingCode" required maxlength="13" placeholder="যেমন: TRSXXXXXXXXXX"></label><label class="tracking-label">মোবাইল নম্বর<input id="trackingPhone" required type="tel" inputmode="tel" maxlength="20" placeholder="01XXXXXXXXX"></label><button class="primary-button" type="submit" id="trackSubmit">অর্ডার খুঁজুন</button><div id="trackingResult" class="tracking-result" role="status" aria-live="polite"></div></form></section></div>
 <div class="modal-backdrop" id="cartModal" aria-hidden="true"><section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="cartHeading"><div class="modal-head"><h2 id="cartHeading">আপনার কার্ট</h2><button class="modal-close" data-close="cartModal" aria-label="বন্ধ করুন">×</button></div><div id="cartItems" class="cart-items"></div><div class="cart-total"><span>সর্বমোট</span><strong id="cartSubtotal">৳০</strong></div><button class="primary-button checkout-open" id="checkoutOpen">অর্ডার সম্পন্ন করুন</button></section></div>
