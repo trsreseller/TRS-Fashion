@@ -47,12 +47,12 @@ service cloud.firestore {
       allow get: if true;
       allow list: if false;
       allow create: if trackingId.matches('^TRS[A-HJ-NP-Z2-9]{10}$')
-        && request.resource.data.keys().hasOnly(['orderId','status','phoneLast4','itemCount','subtotal','createdAt'])
+        && request.resource.data.keys().hasOnly(['orderId','status','phoneHash','itemCount','subtotal','createdAt'])
         && request.resource.data.orderId is string
         && getAfter(/databases/$(database)/documents/orders/$(request.resource.data.orderId)).data.trackingCode == trackingId
         && request.resource.data.status == 'Pending'
-        && request.resource.data.phoneLast4 is string
-        && request.resource.data.phoneLast4.size() == 4
+        && request.resource.data.phoneHash is string
+        && request.resource.data.phoneHash.size() == 64
         && request.resource.data.itemCount is int
         && request.resource.data.subtotal is number;
       allow update, delete: if isAdmin();
