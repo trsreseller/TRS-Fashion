@@ -115,3 +115,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 /* Footer & Contact admin form */
 #footerSettingsForm .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}#footerSettingsForm .field{display:grid;gap:7px;font-size:13px;font-weight:650}#footerSettingsForm .field input,#footerSettingsForm .field textarea{width:100%;min-width:0;padding:11px 12px;border:1px solid #dedede;border-radius:8px;background:#fff;color:#171717;font:inherit;font-weight:400}#footerSettingsForm .field textarea{resize:vertical}#footerSettingsForm .homepage-toggle{margin-top:14px}#footerSettingsForm .footer-wide{grid-column:1/-1}@media(max-width:650px){#footerSettingsForm .form-grid{grid-template-columns:1fr}#footerSettingsForm .footer-wide{grid-column:auto}}
+
+/* Footer & Contact editor */
+.footer-admin-card{margin-bottom:18px;padding:25px;background:#fff;border:1px solid #e9e9e9;box-shadow:0 8px 28px rgba(0,0,0,.035)}
+.footer-admin-card .card-heading{margin-bottom:20px}
+.footer-admin-card .form-grid{gap:18px 20px}
+.footer-admin-card .field input,.footer-admin-card .field textarea{min-height:43px;border:1px solid #dedede;background:#fff;border-radius:5px;padding:11px 13px;font-size:13px}
+.footer-admin-card .field textarea{min-height:92px;resize:vertical}
+.footer-payment-editor{display:grid;gap:13px;margin:23px 0 17px;padding:19px;border:1px dashed #d2d2d2;background:#fafafa}
+.footer-payment-editor strong{font-size:13px;color:#171717}
+.footer-payment-editor p{margin:5px 0 0;color:#888;font-size:11px;line-height:1.7}
+.footer-payment-editor .upload-button{width:max-content;min-height:40px;padding:0 16px;border-radius:4px}
+.footer-payment-preview{display:flex;flex-wrap:wrap;gap:12px;min-height:76px;align-items:center}
+.footer-payment-thumb{position:relative;width:112px;height:68px;padding:8px;background:#fff;border:1px solid #e6e6e6;border-radius:5px;display:grid;place-items:center}
+.footer-payment-thumb img{max-width:100%;max-height:100%;object-fit:contain}
+.footer-payment-thumb button{position:absolute;top:-8px;right:-8px;width:23px;height:23px;border:0;border-radius:50%;background:#171717;color:#fff;font-size:16px;cursor:pointer}
+.footer-payment-empty{color:#aaa;font-size:11px;padding:18px 0}
+@media(max-width:600px){.footer-admin-card{padding:16px}.footer-payment-editor{padding:14px}.footer-payment-thumb{width:92px;height:60px}}
