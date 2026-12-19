@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="TRS Fashion — Discover elegant fashion and everyday essentials.">
+  <title>TRS FASHION | Online Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <div class="announcement">WELCOME TO TRS FASHION — ELEVATE YOUR EVERYDAY STYLE</div>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="TRS Fashion home"><span>TRS</span> FASHION</a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="./">Home</a><a href="#shop">Shop</a><a href="#categories">Categories</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="searchToggle" aria-label="Search">⌕</button>
+      <button class="icon-button account-button" id="accountButton" aria-label="My account">♙</button>
+      <button class="cart-button" id="cartButton">Bag <span id="cartCount">0</span></button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+  <nav class="mobile-menu" id="mobileMenu"><a href="./">Home</a><a href="#shop">Shop</a><a href="#categories">Categories</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">THE NEW SEASON EDIT</p>
+        <h1>Style that speaks<br><em>for you.</em></h1>
+        <p class="hero-description">Discover thoughtfully selected fashion, made to bring confidence to every moment.</p>
+        <a class="primary-button" href="#shop">EXPLORE COLLECTION <span>↗</span></a>
+      </div>
+      <div class="hero-art" role="img" aria-label="Fashion editorial visual">
+        <div class="hero-art-inner"><span>TRS</span><small>FASHION / EST. 2024</small></div>
+      </div>
+      <div class="hero-index">01 — NEW ARRIVALS</div>
+    </section>
+    <section class="category-section section-wrap" id="categories">
+      <div class="section-heading"><div><p class="eyebrow">CURATED FOR YOU</p><h2>Explore categories</h2></div><a href="#shop" class="text-link">VIEW ALL ↗</a></div>
+      <div class="category-grid" id="categoryGrid">
+        <a class="category-tile" href="#shop" data-category="Women"><span>01</span><strong>Women</strong><small>DISCOVER ↗</small></a>
+        <a class="category-tile" href="#shop" data-category="Men"><span>02</span><strong>Men</strong><small>DISCOVER ↗</small></a>
+        <a class="category-tile" href="#shop" data-category="Accessories"><span>03</span><strong>Accessories</strong><small>DISCOVER ↗</small></a>
+        <a class="category-tile" href="#shop" data-category="New Arrivals"><span>04</span><strong>New arrivals</strong><small>DISCOVER ↗</small></a>
+      </div>
+    </section>
+    <section class="shop-section section-wrap" id="shop">
+      <div class="section-heading"><div><p class="eyebrow">THE TRS SELECTION</p><h2>Featured products</h2></div><div class="shop-tools"><input id="productSearch" type="search" placeholder="Search products..." aria-label="Search products"><select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option></select></div></div>
+      <div class="product-grid" id="productGrid"><div class="loading-state">Loading collection...</div></div>
+    </section>
+    <section class="brand-note" id="about"><p class="eyebrow">THE TRS FASHION STANDARD</p><h2>Less ordinary.<br><em>More you.</em></h2><p>Considered details. Timeless appeal. A collection selected with you in mind.</p></section>
+    <section class="contact-section section-wrap" id="contact"><div><p class="eyebrow">NEED ASSISTANCE?</p><h2>We're here to help.</h2></div><p>For product and order enquiries, contact our team through the official TRS Fashion channels.</p></section>
+  </main>
+  <footer class="site-footer"><a class="brand" href="./"><span>TRS</span> FASHION</a><p>© <span id="year"></span> TRS Fashion. All rights reserved.</p><a href="#top">BACK TO TOP ↑</a></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./assets/js/app.js"></script>
+</body>
+</html>
