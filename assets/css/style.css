@@ -191,3 +191,11 @@ body.modal-open{overflow:hidden}
 .site-sidebar-logo{display:block;width:auto;max-width:190px;height:auto;max-height:58px;object-fit:contain;margin-right:auto;letter-spacing:0}
 .drawer-head:has(.site-sidebar-logo){justify-content:flex-end;gap:14px}
 .footer-logo-slot:has(.site-footer-logo){height:auto;min-height:64px;display:flex;align-items:flex-start}
+
+
+/* Brand logo visibility overrides */
+.site-header .brand.has-brand-logo{font-size:0;letter-spacing:0;line-height:0;display:flex;align-items:center;justify-content:center;min-width:0}
+.site-header .brand.has-brand-logo .site-header-logo{font-size:initial;line-height:normal}
+.footer-brand-column .footer-logo-slot.has-footer-logo{height:auto;min-height:64px;width:180px;display:flex;align-items:flex-start}
+.footer-brand-column .footer-logo-slot.has-footer-logo .site-footer-logo{display:block;width:auto;max-width:180px;height:auto;max-height:64px;object-fit:contain}
+.footer-brand-column .footer-about[hidden]{display:none!important}
