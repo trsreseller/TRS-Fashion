@@ -24,6 +24,7 @@ function render(){
  host.querySelectorAll("[data-q]").forEach(button=>button.onclick=()=>{const next=read(),i=Number(button.dataset.q);next[i].quantity=Math.max(1,Number(next[i].quantity||1)+Number(button.dataset.d));save(next)});
  host.querySelectorAll("[data-r]").forEach(button=>button.onclick=()=>{const next=read();next.splice(Number(button.dataset.r),1);save(next)});
  $("#showCheckout").onclick=()=>{$("#checkout").style.display="block";$("#checkoutTotal").textContent=money(total());$("#checkout").scrollIntoView({behavior:"smooth"})};
+ if(location.hash==="#checkout"&&cart.length){$("#checkout").style.display="block";$("#checkoutTotal").textContent=money(total());setTimeout(()=>$("#checkout").scrollIntoView({behavior:"smooth"}),180)}
 }
 $("#checkout").addEventListener("submit",async e=>{
  if(e.target.id!=="fullCheckoutForm")return;
