@@ -22,15 +22,18 @@ async function applyStoreSettings() {
     const name = data.siteName || "TRS FASHION";
     if (brand && data.headerLogo) {
       brand.textContent = "";
+      brand.classList.add("has-brand-logo");
       setImage(brand, "site-header-logo", data.headerLogo, name);
     } else if (brand && data.siteName) {
       brand.textContent = name;
     }
     if (data.siteName) document.title = document.title.replace("TRS FASHION", name);
     if (data.footerLogo) {
-      setImage(document.querySelector(".footer-logo-slot"), "site-footer-logo", data.footerLogo, name);
+      const footerSlot = document.querySelector(".footer-logo-slot");
+      setImage(footerSlot, "site-footer-logo", data.footerLogo, name);
+      if (footerSlot) footerSlot.classList.add("has-footer-logo");
       const footerName = document.querySelector(".footer-about");
-      if (footerName) footerName.hidden = true;
+      if (footerName) { footerName.hidden = true; footerName.style.display = "none"; }
       const copyright = document.querySelector(".footer-bottom > span");
       if (copyright) copyright.textContent = copyright.textContent.replace(/TRS FASHION/gi, "").replace(/\s{2,}/g, " ").trim();
     }
