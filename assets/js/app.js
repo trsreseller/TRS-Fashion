@@ -8,7 +8,7 @@ function pname(p){return p.name||p.title||"পণ্যের নাম"}
 function pimage(p){return p.image||p.imageUrl||(Array.isArray(p.images)?p.images[0]:"")||""}
 function price(p){return Number(p.salePrice??p.sellPrice??p.price)||0}
 function oldPrice(p){return Number(p.regularPrice??p.oldPrice)||0}
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;',"'":"&#39;"}[c]))}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function makeTrackingCode(){const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";const bytes=new Uint8Array(10);crypto.getRandomValues(bytes);return "TRS"+Array.from(bytes,b=>chars[b%chars.length]).join("")}
 function normalizePhone(v){return String(v||"").replace(/[\\s-]/g,"")}async function hashPhone(v){const data=new TextEncoder().encode(v);const digest=await crypto.subtle.digest("SHA-256",data);return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("")}
 function notify(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600)}
