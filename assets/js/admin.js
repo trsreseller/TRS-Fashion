@@ -79,6 +79,32 @@ $("#productImageFile").addEventListener("change",async e=>{
 $("#productGalleryPreview").addEventListener("click",e=>{const b=e.target.closest("[data-remove-product-image]");if(!b)return;productGallery.splice(Number(b.dataset.removeProductImage),1);renderProductGallery()});
 $("#descriptionCodeToggle").addEventListener("click",()=>{if(descriptionCodeMode){$("#productDescriptionEditor").innerHTML=$("#productDescriptionCode").value;$("#productDescriptionCode").classList.add("hidden");$("#productDescriptionEditor").classList.remove("hidden");descriptionCodeMode=false;$("#descriptionCodeToggle").textContent="HTML Code"}else{$("#productDescriptionCode").value=$("#productDescriptionEditor").innerHTML;$("#productDescriptionEditor").classList.add("hidden");$("#productDescriptionCode").classList.remove("hidden");descriptionCodeMode=true;$("#descriptionCodeToggle").textContent="Visual Editor"}});
 document.querySelectorAll("[data-editor-cmd]").forEach(b=>b.addEventListener("click",()=>{if(descriptionCodeMode)return;$("#productDescriptionEditor").focus();const cmd=b.dataset.editorCmd;if(cmd==="formatBlock")document.execCommand(cmd,false,b.dataset.editorValue);else document.execCommand(cmd,false,null)}));
+let descriptionSavedRange=null;
+const descriptionEditor=$("#productDescriptionEditor");
+function saveDescriptionSelection(){const selection=window.getSelection();if(selection&&selection.rangeCount&&descriptionEditor.contains(selection.anchorNode))descriptionSavedRange=selection.getRangeAt(0).cloneRange()}
+descriptionEditor.addEventListener("keyup",saveDescriptionSelection);
+descriptionEditor.addEventListener("mouseup",saveDescriptionSelection);
+descriptionEditor.addEventListener("focus",saveDescriptionSelection);
+$("#descriptionFontSize").addEventListener("mousedown",saveDescriptionSelection);
+$("#descriptionFontSize").addEventListener("change",e=>{
+ if(descriptionCodeMode)return;
+ descriptionEditor.focus();
+ const selection=window.getSelection();
+ if(descriptionSavedRange){selection.removeAllRanges();selection.addRange(descriptionSavedRange)}
+ const size=e.target.value;
+ if(selection&&selection.rangeCount&&!selection.getRangeAt(0).collapsed){
+  document.execCommand("fontSize",false,"7");
+  descriptionEditor.querySelectorAll('font[size="7"]').forEach(font=>{
+   const span=document.createElement("span");span.style.fontSize=size;
+   while(font.firstChild)span.appendChild(font.firstChild);
+   font.replaceWith(span);
+  });
+  saveDescriptionSelection();
+ }else{
+  descriptionEditor.style.fontSize=size;
+ }
+});
+
 $("#descriptionLinkButton").addEventListener("click",()=>{if(descriptionCodeMode)return;const url=prompt("Enter link URL");if(url){$("#productDescriptionEditor").focus();document.execCommand("createLink",false,url)}});
 $("#descriptionImageFile").addEventListener("change",async e=>{if(descriptionCodeMode){status("#productStatus","Switch to Visual Editor to insert uploaded images.");e.target.value="";return}const files=[...e.target.files||[]];for(const file of files){try{const url=await uploadBuilderImage(file,"trs-fashion-products/descriptions");$("#productDescriptionEditor").focus();document.execCommand("insertImage",false,url)}catch(err){console.error(err);status("#productStatus","Description image upload failed: "+err.message)}}e.target.value=""});
 $("#productForm").addEventListener("submit",async e=>{e.preventDefault();if(!adminVerified)return;const id=$("#editProductId").value,name=$("#productName").value.trim(),salePrice=Number($("#productPrice").value);if(!name||!Number.isFinite(salePrice)||salePrice<0){status("#productStatus","Enter a product name and valid sales price.");return}const variantGroups=readVariantGroups(),variants=variantGroups.flatMap(g=>g.options.map(o=>({...o,group:g.name}))),images=[...productGallery];if(!images.length&&$("#productImage").value.trim())images.push($("#productImage").value.trim());const data={name,category:$("#productCategory").value.trim(),salePrice,regularPrice:Number($("#regularPrice").value)||0,buyingPrice:Number($("#productBuyingPrice").value)||0,image:images[0]||"",images,sku:$("#productSku").value.trim(),stock:Number($("#productStock").value)||0,description:descriptionValue(),variantType:variantGroups[0]?.name||"Variant",variants,variantGroups,updatedAt:serverTimestamp()};const btn=$("#saveProductButton");btn.disabled=true;btn.textContent="Saving...";try{if(id)await updateDoc(doc(db,"products",id),data);else{data.createdAt=serverTimestamp();await addDoc(collection(db,"products"),data)}resetForm();status("#productStatus","Product saved successfully.");await loadProducts();renderDashboard()}catch(err){console.error("Product save failed:",err);status("#productStatus","Save failed: "+err.message)}finally{btn.disabled=false;btn.textContent=$("#editProductId").value?"Update product":"Save product"}});
