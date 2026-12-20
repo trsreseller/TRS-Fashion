@@ -399,3 +399,23 @@ body{--admin-font-scale:1.14}
  #productUploadPage .product-publish-bar .form-actions button{width:100%;min-height:48px;font-size:13px}
  #allProductsPage .catalogue-hero{padding:20px;border-radius:13px}
 }
+
+
+/* Product page buttons follow the black TRS Fashion theme */
+#productUploadPage .simple-upload-icon{background:#171717;color:#fff;box-shadow:none}
+#productUploadPage .simple-upload-button,
+#productUploadPage .product-upload-cta,
+#productUploadPage .product-publish-button,
+#productUploadPage .product-hero-primary,
+#productUploadPage .add-variant-button,
+#productUploadPage .product-builder-card .add-variant-button,
+#allProductsPage .catalogue-add-button{background:#171717!important;color:#fff!important;border-color:#171717!important;box-shadow:none!important}
+#productUploadPage .simple-upload-button:hover,
+#productUploadPage .product-upload-cta:hover,
+#productUploadPage .product-publish-button:hover,
+#productUploadPage .product-hero-primary:hover,
+#productUploadPage .add-variant-button:hover,
+#allProductsPage .catalogue-add-button:hover{background:#333!important;border-color:#333!important;color:#fff!important}
+#productUploadPage .product-hero-secondary{border-color:#777;color:#171717;background:#fff}
+#productUploadPage .product-builder-card .field input:focus,
+#productUploadPage .product-builder-card .field select:focus{border-color:#171717;box-shadow:0 0 0 3px #17171710}
