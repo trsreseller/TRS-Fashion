@@ -419,3 +419,11 @@ body{--admin-font-scale:1.14}
 #productUploadPage .product-hero-secondary{border-color:#777;color:#171717;background:#fff}
 #productUploadPage .product-builder-card .field input:focus,
 #productUploadPage .product-builder-card .field select:focus{border-color:#171717;box-shadow:0 0 0 3px #17171710}
+
+
+/* Description editor font-size control */
+.product-builder-card .font-size-control{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 8px;background:#fff;border:1px solid #e5e1d9;color:#444;font-size:10px;font-weight:600}
+.product-builder-card .font-size-control select{min-width:54px;height:28px;padding:0 5px;border:1px solid #ddd;background:#fff;color:#171717;font-size:11px;outline:none}
+.product-builder-card .font-size-control select:focus{border-color:#171717}
+.product-builder-card .rich-editor span[style*="font-size"]{line-height:inherit}
+@media(max-width:650px){.product-builder-card .font-size-control{min-height:34px;padding:0 6px}.product-builder-card .font-size-control select{min-width:48px}}
