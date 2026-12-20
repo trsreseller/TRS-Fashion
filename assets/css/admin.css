@@ -132,3 +132,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .footer-payment-thumb button{position:absolute;top:-8px;right:-8px;width:23px;height:23px;border:0;border-radius:50%;background:#171717;color:#fff;font-size:16px;cursor:pointer}
 .footer-payment-empty{color:#aaa;font-size:11px;padding:18px 0}
 @media(max-width:600px){.footer-admin-card{padding:16px}.footer-payment-editor{padding:14px}.footer-payment-thumb{width:92px;height:60px}}
+
+.homepage-global-card{margin-bottom:16px;padding:20px 22px;border:1px solid #e9e9e9;background:#fff}
+.homepage-global-card .card-heading{margin-bottom:16px}
+.homepage-global-card .card-heading p{margin:6px 0 0;color:#888;font-size:12px;line-height:1.6}
+.homepage-global-card .homepage-section-control{display:grid;grid-template-columns:minmax(190px,1fr) minmax(150px,220px);gap:18px;align-items:end}
+.homepage-global-card .homepage-toggle{align-self:center}
+.homepage-global-card .field input{min-height:42px}
+@media(max-width:620px){.homepage-global-card{padding:16px}.homepage-global-card .homepage-section-control{grid-template-columns:1fr;gap:12px}}
