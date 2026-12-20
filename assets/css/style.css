@@ -468,3 +468,46 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:1050px){.footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 28px}}
 @media(max-width:760px){.site-footer{padding:37px 18px 17px}.footer-main{grid-template-columns:1fr 1fr;gap:25px 17px;padding-bottom:27px}.footer-brand-column{grid-column:1/-1}.footer-logo-slot{height:48px}.footer-about{max-width:100%;font-size:12px}.footer-column h3{font-size:13px}.footer-column a,.footer-column p{font-size:11px}.payment-logo-list{gap:7px}.payment-logo-item{min-width:52px;max-width:76px;height:37px;padding:5px 7px}.footer-socials{margin-top:11px}.footer-bottom{font-size:10px}}
 @media(max-width:390px){.footer-main{gap:22px 12px}.footer-column h3{font-size:12px}.footer-column a,.footer-column p{font-size:10px}.payment-logo-item{min-width:46px;max-width:68px;height:34px}}
+
+
+/* Footer payment methods: natural horizontal row with automatic wrapping */
+.site-footer .payment-method.payment-logo-list,
+.site-footer .payment-logo-list{
+ display:flex!important;
+ flex-direction:row!important;
+ flex-wrap:wrap!important;
+ align-items:center!important;
+ align-content:flex-start!important;
+ justify-content:flex-start!important;
+ gap:10px 12px!important;
+ width:100%!important;
+ max-width:100%!important;
+}
+.site-footer .payment-logo-list .payment-logo-item{
+ flex:0 0 auto!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ width:auto!important;
+ min-width:68px!important;
+ max-width:104px!important;
+ height:44px!important;
+ margin:0!important;
+ padding:6px 10px!important;
+ box-sizing:border-box!important;
+}
+.site-footer .payment-logo-list .payment-logo-item img{
+ display:block!important;
+ width:auto!important;
+ height:auto!important;
+ max-width:100%!important;
+ max-height:100%!important;
+ object-fit:contain!important;
+}
+@media(max-width:760px){
+ .site-footer .payment-logo-list{gap:8px 9px!important}
+ .site-footer .payment-logo-list .payment-logo-item{min-width:54px!important;max-width:82px!important;height:39px!important;padding:5px 7px!important}
+}
+@media(max-width:390px){
+ .site-footer .payment-logo-list .payment-logo-item{min-width:48px!important;max-width:72px!important;height:35px!important}
+}
