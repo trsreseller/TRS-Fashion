@@ -511,3 +511,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:390px){
  .site-footer .payment-logo-list .payment-logo-item{min-width:48px!important;max-width:72px!important;height:35px!important}
 }
+
+
+/* Give the payment methods the full footer row so logos wrap only when the viewport is full. */
+@media(max-width:1050px){
+ .site-footer .footer-column:has(.payment-logo-list){
+  grid-column:1/-1!important;
+  width:100%!important;
+  min-width:0!important;
+ }
+ .site-footer .footer-column:has(.payment-logo-list) .payment-logo-list{
+  display:flex!important;
+  flex-flow:row wrap!important;
+  justify-content:flex-start!important;
+  align-items:center!important;
+  width:100%!important;
+ }
+}
