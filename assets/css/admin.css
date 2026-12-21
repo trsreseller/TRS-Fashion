@@ -427,3 +427,59 @@ body{--admin-font-scale:1.14}
 .product-builder-card .font-size-control select:focus{border-color:#171717}
 .product-builder-card .rich-editor span[style*="font-size"]{line-height:inherit}
 @media(max-width:650px){.product-builder-card .font-size-control{min-height:34px;padding:0 6px}.product-builder-card .font-size-control select{min-width:48px}}
+
+/* Manage Shop - Delivery Support */
+#deliverySupportPage .delivery-support-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:20px;align-items:start}
+#deliverySupportPage .delivery-admin-card{padding:27px;border:1px solid #e9e7e2;border-radius:12px;background:#fff;box-shadow:0 7px 25px #17171708}
+#deliverySupportPage .delivery-card-heading{display:flex;align-items:flex-start;gap:14px;margin-bottom:23px}
+#deliverySupportPage .delivery-heading-icon{width:45px;height:45px;flex:0 0 45px;display:grid;place-items:center;border-radius:10px;background:#f3f1ed;color:#171717;font-size:23px;font-weight:700}
+#deliverySupportPage .delivery-card-heading h2{margin:4px 0 5px;font-size:23px;color:#171717}
+#deliverySupportPage .delivery-card-heading p{margin:0;color:#85817b;font-size:12px;line-height:1.6}
+#deliverySupportPage .delivery-status{margin-left:auto;padding:7px 10px;border:1px solid #e5e1d9;border-radius:20px;color:#777;font-size:10px;white-space:nowrap}
+#deliverySupportPage .delivery-status.is-active{background:#eef7f1;border-color:#cfe7d7;color:#267347}
+#deliverySupportPage .courier-provider-card{padding:19px;border:1px solid #e8e5df;border-radius:10px}
+#deliverySupportPage .courier-provider-top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+#deliverySupportPage .courier-brand-mark{width:48px;height:48px;display:grid;place-items:center;border-radius:10px;background:#f2f0ec;color:#171717;font-weight:800;font-size:16px}
+#deliverySupportPage .courier-provider-name{flex:1;min-width:0}
+#deliverySupportPage .courier-provider-name h3{margin:0 0 4px;font-size:17px;color:#171717}
+#deliverySupportPage .courier-provider-name span{font-size:11px;color:#85817b}
+#deliverySupportPage .switch-control{position:relative;display:inline-flex;cursor:pointer}
+#deliverySupportPage .switch-control input{position:absolute;opacity:0;width:1px;height:1px}
+#deliverySupportPage .switch-control span{width:52px;height:29px;border-radius:30px;background:#d8d8d8;position:relative;transition:background .2s}
+#deliverySupportPage .switch-control span:after{content:"";position:absolute;width:21px;height:21px;left:4px;top:4px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0002;transition:transform .2s}
+#deliverySupportPage .switch-control input:checked+span{background:#171717}
+#deliverySupportPage .switch-control input:checked+span:after{transform:translateX(23px)}
+#deliverySupportPage .courier-config-box{padding:19px;border:1px solid #dedbd5;border-radius:10px}
+#deliverySupportPage .courier-config-box h3{font-size:17px;margin:0 0 19px;color:#171717}
+#deliverySupportPage .delivery-help{font-size:11px;line-height:1.65;color:#85817b;margin:14px 0}
+#deliverySupportPage .delivery-toggle-list{display:grid;gap:10px;margin-bottom:21px}
+#deliverySupportPage .delivery-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 16px;border:1px solid #e8e5df;border-radius:9px;background:#fff}
+#deliverySupportPage .delivery-toggle-row>span{display:grid;gap:5px;min-width:0}
+#deliverySupportPage .delivery-toggle-row strong{font-size:14px;color:#222}
+#deliverySupportPage .delivery-toggle-row small{font-size:11px;line-height:1.5;color:#888}
+#deliverySupportPage .delivery-toggle-row input{width:20px;height:20px;accent-color:#171717;flex:0 0 auto}
+#deliverySupportPage .delivery-zone-panel{padding:18px;border:1px solid #e8e5df;border-radius:10px}
+#deliverySupportPage .delivery-zone-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+#deliverySupportPage .delivery-zone-heading>div{display:flex;align-items:center;gap:10px}
+#deliverySupportPage .delivery-zone-heading .delivery-heading-icon{width:35px;height:35px;flex-basis:35px;font-size:18px}
+#deliverySupportPage .delivery-zone-heading h3{font-size:17px;margin:0;color:#171717}
+#deliverySupportPage .delivery-count{min-width:29px;height:29px;display:grid;place-items:center;border-radius:20px;background:#f0eee9;color:#171717;font-size:12px;font-weight:700}
+#deliverySupportPage .delivery-add-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,.55fr) 46px;gap:9px;align-items:end;margin-top:15px}
+#deliverySupportPage .delivery-add-row .field{min-width:0}
+#deliverySupportPage .delivery-add-button{height:46px;min-width:46px;padding:0;font-size:22px;background:#171717!important;border-color:#171717!important;color:#fff!important}
+#deliverySupportPage .delivery-zone-list{display:grid;gap:9px;margin-top:16px}
+#deliverySupportPage .delivery-zone-row{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid #ebe8e2;border-radius:9px}
+#deliverySupportPage .delivery-zone-pin{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border-radius:8px;background:#f4f2ed;color:#171717;font-size:17px}
+#deliverySupportPage .delivery-zone-info{flex:1;min-width:0;display:grid;gap:3px}
+#deliverySupportPage .delivery-zone-info strong{font-size:13px;color:#222;overflow-wrap:anywhere}
+#deliverySupportPage .delivery-zone-info small{font-size:10px;color:#999}
+#deliverySupportPage .delivery-zone-charge{width:100px;display:flex;align-items:center;gap:4px;border:1px solid #e5e1d9;border-radius:7px;padding:0 8px;color:#777}
+#deliverySupportPage .delivery-zone-charge input{width:100%;min-width:0;height:37px;border:0;outline:0;background:transparent;color:#171717;font-size:13px}
+#deliverySupportPage .delivery-delete-button{width:35px;height:35px;border:0;border-radius:7px;background:#f8eeee;color:#a63b3b;font-size:20px}
+#deliverySupportPage .delivery-zone-empty{padding:18px;text-align:center;border:1px dashed #ddd8cf;border-radius:8px;color:#999;font-size:12px}
+#deliverySupportPage .delivery-default-charge{margin-top:17px}
+#deliverySupportPage .delivery-default-charge small{font-size:10px;color:#999}
+#deliverySupportPage .form-actions .primary-button,#deliverySupportPage .delivery-add-button{background:#171717!important;border-color:#171717!important;color:#fff!important}
+#deliverySupportPage .form-actions .primary-button:hover,#deliverySupportPage .delivery-add-button:hover{background:#333!important;border-color:#333!important}
+@media(max-width:1000px){#deliverySupportPage .delivery-support-grid{grid-template-columns:1fr}}
+@media(max-width:600px){#deliverySupportPage .delivery-admin-card{padding:17px}#deliverySupportPage .courier-provider-card,#deliverySupportPage .courier-config-box,#deliverySupportPage .delivery-zone-panel{padding:14px}#deliverySupportPage .delivery-card-heading h2{font-size:20px}#deliverySupportPage .delivery-add-row{grid-template-columns:minmax(0,1fr) minmax(80px,.55fr) 42px;gap:6px}#deliverySupportPage .delivery-add-button{min-width:42px;height:45px}#deliverySupportPage .delivery-zone-charge{width:82px}#deliverySupportPage .delivery-toggle-row{padding:12px}}
