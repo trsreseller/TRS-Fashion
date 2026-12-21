@@ -32,7 +32,7 @@ service cloud.firestore {
       allow write: if false;
     }
     match /orders/{orderId} {
-      allow create: if request.resource.data.keys().hasAll(['trackingCode','customerName','customerPhone','customerAddress','deliveryArea','deliveryCharge','totalAmount','items','itemCount','subtotal','status','paymentMethod','createdAt'])
+      allow create: if request.resource.data.keys().hasAll(['trackingCode','customerName','customerPhone','customerAddress','deliveryArea','deliveryCharge','deliveryChargeNonRefundable','totalAmount','items','itemCount','subtotal','status','paymentMethod','createdAt'])
         && request.resource.data.keys().hasOnly(['trackingCode','customerName','customerPhone','customerAddress','deliveryArea','deliveryCharge','totalAmount','items','itemCount','subtotal','status','paymentMethod','createdAt'])
         && request.resource.data.trackingCode is string
         && request.resource.data.trackingCode.matches('^TRS[A-HJ-NP-Z2-9]{10}$')
@@ -50,6 +50,7 @@ service cloud.firestore {
         && request.resource.data.deliveryArea.size() <= 100
         && request.resource.data.deliveryCharge is number
         && request.resource.data.deliveryCharge >= 0
+        && request.resource.data.deliveryChargeNonRefundable is bool
         && request.resource.data.totalAmount is number
         && request.resource.data.totalAmount >= request.resource.data.subtotal
         && request.resource.data.items is list
