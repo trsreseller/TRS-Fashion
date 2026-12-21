@@ -155,6 +155,14 @@ function updateDeliveryAreaLabel(){
  $("#deliveryAreaLabel").textContent=mode==="districts"?"District name":mode==="upazilas"?"Upazila / P.S. name":"Delivery Zone";
  $("#deliveryAreaName").placeholder=mode==="districts"?"যেমন: ঢাকা":mode==="upazilas"?"যেমন: সাভার":"যেমন: ঢাকার ভিতরে";
 }
+function deliverySettingsData(){
+ return {codEnabled:$("#deliveryCodEnabled").checked,nonRefundable:$("#deliveryNonRefundable").checked,mode:$("#deliveryMode").value,defaultCharge:Math.max(0,Number($("#deliveryDefaultCharge").value)||0),areas:deliveryAreas.map(a=>({name:a.name,charge:Math.max(0,Number(a.charge)||0)})),updatedAt:serverTimestamp()};
+}
+async function persistDeliverySettings(successMessage="Delivery charges successfully updated."){
+ if(!adminVerified)throw new Error("Admin permission যাচাই হয়নি। আবার login করুন।");
+ await setDoc(doc(db,"storeSettings","deliveryCharges"),deliverySettingsData(),{merge:true});
+ status("#deliverySettingsStatus",successMessage);
+}
 async function loadDeliverySupport(){
  try{
   const [deliverySnap,courierSnap]=await Promise.all([getDoc(doc(db,"storeSettings","deliveryCharges")),getDoc(doc(db,"courierIntegrations","steadfast"))]);
@@ -174,31 +182,41 @@ async function loadDeliverySupport(){
   $("#courierStatusBadge").textContent=c.enabled?"Enabled":"Disabled";
   $("#courierStatusBadge").classList.toggle("is-active",c.enabled===true);
   status("#courierSettingsStatus","");status("#deliverySettingsStatus","");
- }catch(e){console.error("Delivery support load failed:",e);status("#deliverySettingsStatus","Load failed: "+e.message);status("#courierSettingsStatus","Load failed: "+e.message)}
+ }catch(e){console.error("Delivery support load failed:",e);status("#deliverySettingsStatus","Load failed: "+(e.code||e.message));status("#courierSettingsStatus","Load failed: "+(e.code||e.message))}
 }
 $("#deliveryMode").addEventListener("change",updateDeliveryAreaLabel);
-$("#addDeliveryArea").addEventListener("click",()=>{
- const name=$("#deliveryAreaName").value.trim(),charge=Number($("#deliveryAreaCharge").value);
+$("#addDeliveryArea").addEventListener("click",async()=>{
+ const name=$("#deliveryAreaName").value.trim(),rawCharge=$("#deliveryAreaCharge").value.trim(),charge=Number(rawCharge);
  if(!name){status("#deliverySettingsStatus","এলাকার নাম লিখুন।");$("#deliveryAreaName").focus();return}
- if(!Number.isFinite(charge)||charge<0){status("#deliverySettingsStatus","সঠিক delivery charge লিখুন।");$("#deliveryAreaCharge").focus();return}
+ if(rawCharge===""||!Number.isFinite(charge)||charge<0){status("#deliverySettingsStatus","সঠিক delivery charge লিখুন।");$("#deliveryAreaCharge").focus();return}
  if(deliveryAreas.some(a=>a.name.toLowerCase()===name.toLowerCase())){status("#deliverySettingsStatus","এই area আগে থেকেই যোগ করা আছে।");return}
- deliveryAreas.push({name,charge});$("#deliveryAreaName").value="";$("#deliveryAreaCharge").value="";renderDeliveryAreas();status("#deliverySettingsStatus","");
+ const previous=[...deliveryAreas];deliveryAreas.push({name,charge});renderDeliveryAreas();
+ const btn=$("#addDeliveryArea");btn.disabled=true;
+ try{await persistDeliverySettings("নতুন delivery area সংরক্ষণ হয়েছে।");$("#deliveryAreaName").value="";$("#deliveryAreaCharge").value=""}
+ catch(e){console.error("Add delivery area failed:",e);deliveryAreas=previous;renderDeliveryAreas();status("#deliverySettingsStatus","Area save failed: "+(e.code||e.message))}
+ finally{btn.disabled=false}
 });
 $("#deliveryZoneList").addEventListener("input",e=>{
  const input=e.target.closest("[data-delivery-charge]");if(!input)return;
- const index=Number(input.dataset.deliveryCharge);if(deliveryAreas[index])deliveryAreas[index].charge=Math.max(0,Number(input.value)||0);
+ const index=Number(input.dataset.deliveryCharge);if(deliveryAreas[index])deliveryAreas[index].charge=input.value===""?0:Math.max(0,Number(input.value)||0);
 });
-$("#deliveryZoneList").addEventListener("click",e=>{
+$("#deliveryZoneList").addEventListener("change",async e=>{
+ const input=e.target.closest("[data-delivery-charge]");if(!input)return;
+ const index=Number(input.dataset.deliveryCharge);if(!deliveryAreas[index])return;
+ try{await persistDeliverySettings("Delivery zone charge updated successfully.")}
+ catch(err){console.error("Delivery zone update failed:",err);status("#deliverySettingsStatus","Zone update failed: "+(err.code||err.message))}
+});
+$("#deliveryZoneList").addEventListener("click",async e=>{
  const button=e.target.closest("[data-remove-delivery-area]");if(!button)return;
- deliveryAreas.splice(Number(button.dataset.removeDeliveryArea),1);renderDeliveryAreas();
+ const index=Number(button.dataset.removeDeliveryArea),previous=[...deliveryAreas];
+ deliveryAreas.splice(index,1);renderDeliveryAreas();
+ try{await persistDeliverySettings("Delivery zone removed successfully.")}
+ catch(err){console.error("Remove delivery zone failed:",err);deliveryAreas=previous;renderDeliveryAreas();status("#deliverySettingsStatus","Zone remove failed: "+(err.code||err.message))}
 });
 $("#saveDeliverySettings").addEventListener("click",async()=>{
- if(!adminVerified)return;const btn=$("#saveDeliverySettings");btn.disabled=true;btn.textContent="Saving...";
- try{
-  const data={codEnabled:$("#deliveryCodEnabled").checked,nonRefundable:$("#deliveryNonRefundable").checked,mode:$("#deliveryMode").value,defaultCharge:Math.max(0,Number($("#deliveryDefaultCharge").value)||0),areas:deliveryAreas.map(a=>({name:a.name,charge:Math.max(0,Number(a.charge)||0)})),updatedAt:serverTimestamp()};
-  await setDoc(doc(db,"storeSettings","deliveryCharges"),data,{merge:true});
-  status("#deliverySettingsStatus","Delivery charges successfully updated.");
- }catch(e){console.error("Delivery settings save failed:",e);status("#deliverySettingsStatus","Save failed: "+e.message)}
+ const btn=$("#saveDeliverySettings");btn.disabled=true;btn.textContent="Saving...";
+ try{await persistDeliverySettings("Delivery charges successfully updated.")}
+ catch(e){console.error("Delivery settings save failed:",e);status("#deliverySettingsStatus","Save failed: "+(e.code||e.message))}
  finally{btn.disabled=false;btn.textContent="Update Delivery Charges"}
 });
 $("#saveCourierSettings").addEventListener("click",async()=>{
@@ -209,7 +227,7 @@ $("#saveCourierSettings").addEventListener("click",async()=>{
   await setDoc(doc(db,"courierIntegrations","steadfast"),data,{merge:true});
   $("#courierStatusBadge").textContent=data.enabled?"Enabled":"Disabled";$("#courierStatusBadge").classList.toggle("is-active",data.enabled);
   status("#courierSettingsStatus","Steadfast settings securely saved.");
- }catch(e){console.error("Courier settings save failed:",e);status("#courierSettingsStatus","Save failed: "+e.message)}
+ }catch(e){console.error("Courier settings save failed:",e);status("#courierSettingsStatus","Save failed: "+(e.code||e.message))}
  finally{btn.disabled=false;btn.textContent="Save Courier Settings"}
 });
 $("#refreshDeliverySupport").addEventListener("click",loadDeliverySupport);
