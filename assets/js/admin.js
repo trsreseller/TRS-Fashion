@@ -164,8 +164,9 @@ async function persistDeliverySettings(successMessage="Delivery charges successf
  status("#deliverySettingsStatus",successMessage);
 }
 async function loadDeliverySupport(){
+ status("#deliverySettingsStatus","Delivery charges লোড হচ্ছে...");
  try{
-  const [deliverySnap,courierSnap]=await Promise.all([getDoc(doc(db,"storeSettings","deliveryCharges")),getDoc(doc(db,"courierIntegrations","steadfast"))]);
+  const deliverySnap=await getDoc(doc(db,"storeSettings","deliveryCharges"));
   const d=deliverySnap.exists()?deliverySnap.data():{};
   $("#deliveryCodEnabled").checked=d.codEnabled!==false;
   $("#deliveryNonRefundable").checked=d.nonRefundable===true;
@@ -173,6 +174,14 @@ async function loadDeliverySupport(){
   $("#deliveryDefaultCharge").value=Number(d.defaultCharge??0);
   deliveryAreas=Array.isArray(d.areas)?d.areas.filter(a=>a&&typeof a.name==="string").map(a=>({name:a.name,charge:Math.max(0,Number(a.charge)||0)})):[];
   renderDeliveryAreas();updateDeliveryAreaLabel();
+  status("#deliverySettingsStatus",deliveryAreas.length+"টি delivery area লোড হয়েছে।");
+ }catch(e){
+  console.error("Delivery charges load failed:",e);
+  status("#deliverySettingsStatus","Delivery charges load failed: "+(e.code||e.message));
+  deliveryAreas=[];renderDeliveryAreas();
+ }
+ try{
+  const courierSnap=await getDoc(doc(db,"courierIntegrations","steadfast"));
   const c=courierSnap.exists()?courierSnap.data():{};
   $("#steadfastEnabled").checked=c.enabled===true;
   $("#steadfastEmail").value=c.email||"";
@@ -181,8 +190,14 @@ async function loadDeliverySupport(){
   $("#steadfastAppSecret").value=c.merchantAppSecret||"";
   $("#courierStatusBadge").textContent=c.enabled?"Enabled":"Disabled";
   $("#courierStatusBadge").classList.toggle("is-active",c.enabled===true);
-  status("#courierSettingsStatus","");status("#deliverySettingsStatus","");
- }catch(e){console.error("Delivery support load failed:",e);status("#deliverySettingsStatus","Load failed: "+(e.code||e.message));status("#courierSettingsStatus","Load failed: "+(e.code||e.message))}
+  status("#courierSettingsStatus","");
+ }catch(e){
+  console.error("Courier settings load failed:",e);
+  $("#steadfastEnabled").checked=false;
+  $("#courierStatusBadge").textContent="Not accessible";
+  $("#courierStatusBadge").classList.remove("is-active");
+  status("#courierSettingsStatus","Courier settings unavailable: "+(e.code||e.message)+" — Delivery charges unaffected.");
+ }
 }
 $("#deliveryMode").addEventListener("change",updateDeliveryAreaLabel);
 $("#addDeliveryArea").addEventListener("click",async()=>{
