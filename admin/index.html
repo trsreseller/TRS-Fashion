@@ -45,6 +45,23 @@
 <div class="field delivery-default-charge"><label for="deliveryDefaultCharge">Default Delivery Charge (৳)</label><input id="deliveryDefaultCharge" type="number" min="0" step="1" value="0"><small>কোনো নির্দিষ্ট area match না করলে এই চার্জ প্রযোজ্য হবে।</small></div>
 </div>
 <div class="form-actions"><button class="primary-button" id="saveDeliverySettings" type="button">Update Delivery Charges</button></div><div class="status" id="deliverySettingsStatus" role="status"></div></section></div></section>
-<section id="ordersPage" class="page-section hidden"><div class="page-heading"><div><div class="eyebrow">SALES</div><h1>Orders</h1><p>Track customer purchases and manage order status.</p></div><button class="outline-button" id="refreshOrders">↻ <span>Refresh</span></button></div><div class="data-card"><div class="table-scroll"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>PHONE</th><th>AMOUNT</th><th>STATUS</th><th>UPDATE STATUS</th></tr></thead><tbody id="ordersTable"><tr><td colspan="6" class="table-message">Loading orders...</td></tr></tbody></table></div></div></section>
+<section id="ordersPage" class="page-section hidden">
+<div class="page-heading"><div><div class="eyebrow">SALES MANAGEMENT</div><h1>Order Management</h1><p>সব অর্ডার দেখুন, খুঁজুন, বিস্তারিত যাচাই করুন এবং সম্পূর্ণভাবে পরিচালনা করুন।</p></div><div class="order-page-actions"><button class="outline-button" id="exportOrdersCsv" type="button">↓ Export CSV</button><button class="outline-button" id="refreshOrders" type="button">↻ <span>Refresh</span></button></div></div>
+<div class="order-overview-grid">
+<article class="order-overview-card"><span>Total Orders</span><strong id="orderMetricTotal">0</strong><small>সর্বমোট অর্ডার</small></article>
+<article class="order-overview-card pending"><span>Pending</span><strong id="orderMetricPending">0</strong><small>নতুন অর্ডার</small></article>
+<article class="order-overview-card processing"><span>In Progress</span><strong id="orderMetricProgress">0</strong><small>নিশ্চিত / প্রস্তুত / পাঠানো</small></article>
+<article class="order-overview-card delivered"><span>Delivered</span><strong id="orderMetricDelivered">0</strong><small>ডেলিভারি সম্পন্ন</small></article>
+<article class="order-overview-card cancelled"><span>Cancelled</span><strong id="orderMetricCancelled">0</strong><small>বাতিল অর্ডার</small></article>
+</div>
+<div class="order-toolbar data-card">
+<div class="order-search-wrap"><span>⌕</span><input id="orderSearchInput" type="search" placeholder="Tracking number, customer name বা phone দিয়ে খুঁজুন..."></div>
+<select id="orderStatusFilter" aria-label="Filter orders by status"><option value="">All statuses</option><option>Pending</option><option>Confirmed</option><option>Processing</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option></select>
+<select id="orderSortFilter" aria-label="Sort orders"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="amount-high">Highest amount</option><option value="amount-low">Lowest amount</option></select>
+<span class="order-results-count" id="orderResultsCount">0 orders</span>
+</div>
+<div class="data-card order-table-card"><div class="table-scroll"><table class="order-management-table"><thead><tr><th>ORDER / TRACKING</th><th>CUSTOMER</th><th>PHONE</th><th>DATE</th><th>TOTAL</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="ordersTable"><tr><td colspan="7" class="table-message">Loading orders...</td></tr></tbody></table></div></div>
+<div class="order-detail-overlay hidden" id="orderDetailOverlay"><section class="order-detail-panel" role="dialog" aria-modal="true" aria-labelledby="orderDetailTitle"><div class="order-detail-head"><div><span class="eyebrow">ORDER DETAILS</span><h2 id="orderDetailTitle">Order details</h2></div><button type="button" class="order-detail-close" id="closeOrderDetails" aria-label="Close">×</button></div><div id="orderDetailContent"></div></section></div>
+</section>
 <section id="customersPage" class="page-section hidden"><div class="page-heading"><div><div class="eyebrow">CUSTOMER DIRECTORY</div><h1>Customers</h1><p>Customer details from your store records.</p></div><button class="outline-button" id="refreshCustomers">↻ <span>Refresh</span></button></div><div class="data-card"><div class="table-scroll"><table><thead><tr><th>CUSTOMER</th><th>PHONE</th><th>ADDRESS</th><th>ORDERS</th></tr></thead><tbody id="customersTable"><tr><td colspan="4" class="table-message">Loading customers...</td></tr></tbody></table></div></div></section>
-<footer class="app-footer">TRS FASHION ADMIN <span>Store management workspace</span></footer></div></main></div><script type="module" src="../assets/js/admin.js?v=20261221-deliverysupport7"></script></body></html>
+<footer class="app-footer">TRS FASHION ADMIN <span>Store management workspace</span></footer></div></main></div><script type="module" src="../assets/js/admin.js?v=20261221-ordermanagement1"></script></body></html>
