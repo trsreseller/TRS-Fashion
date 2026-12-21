@@ -6,7 +6,10 @@ const money=n=>"৳"+Number(n||0).toLocaleString("en-US");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let cart=read();
 let deliveryConfig={codEnabled:true,nonRefundable:false,defaultCharge:0,areas:[]};
-let deliveryConfigReady=false;\nlet deliveryConfigConfigured=false;\nlet deliveryConfigPromise;\nconst deliveryText=n=>Number(n)<=0?"Free":money(n);
+let deliveryConfigReady=false;
+let deliveryConfigConfigured=false;
+let deliveryConfigPromise;
+const deliveryText=n=>Number(n)<=0?"Free":money(n);
 function total(){return cart.reduce((n,x)=>n+Number(x.price||0)*Number(x.quantity||1),0)}
 function selectedDelivery(){const select=$("#deliveryArea"),name=select?.value||"";const match=(deliveryConfig.areas||[]).find(a=>a.name===name);return{name,charge:match?Math.max(0,Number(match.charge)||0):Math.max(0,Number(deliveryConfig.defaultCharge)||0)}}
 function updateCheckoutSummary(){const fee=selectedDelivery().charge,subtotal=total();if($("#checkoutSubtotal"))$("#checkoutSubtotal").textContent=money(subtotal);if($("#checkoutDeliveryCharge"))$("#checkoutDeliveryCharge").textContent=deliveryText(fee);if($("#checkoutTotal"))$("#checkoutTotal").textContent=money(subtotal+fee);const btn=$("#fullCheckoutForm [type=submit]");if(btn){btn.disabled=deliveryConfig.codEnabled===false;btn.textContent=deliveryConfig.codEnabled===false?"Cash on Delivery বন্ধ":"অর্ডার কনফার্ম করুন"}if($("#checkoutPaymentNote"))$("#checkoutPaymentNote").textContent=deliveryConfig.codEnabled===false?"দুঃখিত, বর্তমানে Cash on Delivery বন্ধ রয়েছে। অর্ডার নেওয়া যাচ্ছে না.":(deliveryConfig.nonRefundable?"পেমেন্ট: ক্যাশ অন ডেলিভারি। ডেলিভারি চার্জ বাতিল বা রিটার্নে ফেরতযোগ্য নয়।":"পেমেন্ট: ক্যাশ অন ডেলিভারি। ডেলিভারি চার্জ এলাকাভেদে নির্ধারিত।")}
