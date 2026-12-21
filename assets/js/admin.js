@@ -171,7 +171,7 @@ async function loadDeliverySupport(){
   $("#steadfastPassword").value=c.password||"";
   $("#steadfastApiKey").value=c.merchantApiKey||"";
   $("#steadfastAppSecret").value=c.merchantAppSecret||"";
-  $("#courierStatusBadge").textContent=c.enabled?"Configured":"Not configured";
+  $("#courierStatusBadge").textContent=c.enabled?"Enabled":"Disabled";
   $("#courierStatusBadge").classList.toggle("is-active",c.enabled===true);
   status("#courierSettingsStatus","");status("#deliverySettingsStatus","");
  }catch(e){console.error("Delivery support load failed:",e);status("#deliverySettingsStatus","Load failed: "+e.message);status("#courierSettingsStatus","Load failed: "+e.message)}
@@ -207,7 +207,7 @@ $("#saveCourierSettings").addEventListener("click",async()=>{
   const data={provider:"steadfast",enabled:$("#steadfastEnabled").checked,email:$("#steadfastEmail").value.trim(),password:$("#steadfastPassword").value,merchantApiKey:$("#steadfastApiKey").value.trim(),merchantAppSecret:$("#steadfastAppSecret").value.trim(),updatedAt:serverTimestamp()};
   if(data.enabled&&(!data.email||!data.password||!data.merchantApiKey||!data.merchantAppSecret))throw new Error("Steadfast চালু করতে সব credential পূরণ করুন।");
   await setDoc(doc(db,"courierIntegrations","steadfast"),data,{merge:true});
-  $("#courierStatusBadge").textContent=data.enabled?"Configured":"Disabled";$("#courierStatusBadge").classList.toggle("is-active",data.enabled);
+  $("#courierStatusBadge").textContent=data.enabled?"Enabled":"Disabled";$("#courierStatusBadge").classList.toggle("is-active",data.enabled);
   status("#courierSettingsStatus","Steadfast settings securely saved.");
  }catch(e){console.error("Courier settings save failed:",e);status("#courierSettingsStatus","Save failed: "+e.message)}
  finally{btn.disabled=false;btn.textContent="Save Courier Settings"}
