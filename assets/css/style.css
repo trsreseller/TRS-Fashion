@@ -612,3 +612,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  #checkout .checkout-note{font-size:15px!important}
  #checkout .submit-order{min-height:58px!important;font-size:18px!important}
 }
+
+
+/* Checkout delivery area: selectable cards instead of a dropdown */
+#checkout .delivery-area-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:4px}
+#checkout .delivery-area-choice{display:flex;align-items:center;gap:11px;min-height:62px;padding:13px 15px;border:1px solid #d8d8d8;background:#fff;color:#171717;text-align:left;cursor:pointer;border-radius:4px;font:400 16px/1.45 "Noto Sans Bengali","Noto Sans",system-ui,sans-serif}
+#checkout .delivery-area-choice.selected{border:2px solid #111;background:#f8f8f8;padding:12px 14px}
+#checkout .delivery-area-radio{width:19px;height:19px;flex:0 0 19px;border:1.5px solid #777;border-radius:50%;position:relative}
+#checkout .delivery-area-choice.selected .delivery-area-radio{border-color:#111}
+#checkout .delivery-area-choice.selected .delivery-area-radio:after{content:"";position:absolute;inset:4px;background:#111;border-radius:50%}
+#checkout .delivery-area-name{flex:1}
+#checkout .delivery-area-choice strong{font:600 16px/1.4 Roboto,"Noto Sans",system-ui,sans-serif;white-space:nowrap}
+#checkout .delivery-area-choice:focus-visible{outline:2px solid #111;outline-offset:3px}
+@media(max-width:700px){#checkout .delivery-area-choices{grid-template-columns:1fr;gap:10px}#checkout .delivery-area-choice{min-height:60px;font-size:16px}}
