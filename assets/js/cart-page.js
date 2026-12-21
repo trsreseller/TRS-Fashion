@@ -41,6 +41,16 @@ async function loadDeliveryConfig(){
  }catch(err){console.error("Delivery settings unavailable:",err);deliveryConfig={codEnabled:true,nonRefundable:false,defaultCharge:0,areas:[]}}
  finally{deliveryConfigReady=true;applyDeliveryOptions()}
 }
+
+function showOrderSuccess(code){
+ const existing=document.getElementById("orderSuccessModal");if(existing)existing.remove();
+ const modal=document.createElement("div");modal.id="orderSuccessModal";modal.className="order-success-overlay";
+ modal.innerHTML='<div class="order-success-modal" role="dialog" aria-modal="true" aria-labelledby="orderSuccessTitle"><div class="order-success-mark" aria-hidden="true">✓</div><h2 id="orderSuccessTitle">আপনার Order টি সফলভাবে সম্পন্ন হয়েছে</h2><p class="order-success-caption">আপনার অর্ডারটি আমরা পেয়েছি। নিচের Tracking Number দিয়ে অর্ডারের অবস্থা জানতে পারবেন।</p><div class="order-success-tracking"><span>Tracking Number</span><strong>'+esc(code)+'</strong></div><button type="button" class="order-success-ok" id="orderSuccessOk">OK</button></div>';
+ document.body.appendChild(modal);document.body.classList.add("modal-open");
+ document.getElementById("orderSuccessOk").addEventListener("click",()=>{window.location.href="./"});
+ document.getElementById("orderSuccessOk").focus();
+}
+
 function save(next){localStorage.setItem(key,JSON.stringify(next));render()}
 function render(){
  cart=read();
@@ -77,9 +87,7 @@ $("#checkout").addEventListener("submit",async e=>{
   const selected=selectedDelivery();if(!selected.name)throw new Error("ডেলিভারি এলাকা নির্বাচন করুন।");if(deliveryConfig.codEnabled===false)throw new Error("বর্তমানে Cash on Delivery বন্ধ রয়েছে।");if(!deliveryConfigConfigured)throw new Error("দোকানের Delivery Charge এখনো সেট করা হয়নি। পরে আবার চেষ্টা করুন।");const subtotal=total(),deliveryCharge=selected.charge;const order={trackingCode:code,customerName:$("#customerName").value.trim(),customerPhone:phone,customerAddress:$("#customerAddress").value.trim(),deliveryArea:selected.name,deliveryCharge,deliveryChargeNonRefundable:deliveryConfig.nonRefundable===true,totalAmount:subtotal+deliveryCharge,items:orderItems,itemCount:cart.reduce((n,item)=>n+Number(item.quantity||1),0),subtotal,status:"Pending",paymentMethod:"Cash on Delivery",createdAt:serverTimestamp()};
   const ref=doc(collection(db,"orders")),batch=writeBatch(db);
   batch.set(ref,order);batch.set(doc(db,"orderTracking",code),{orderId:ref.id,status:"Pending",phoneHash,itemCount:order.itemCount,subtotal:order.subtotal,createdAt:serverTimestamp()});
-  await batch.commit();localStorage.setItem(key,"[]");$("#checkoutStatus").innerHTML='অর্ডার সফলভাবে জমা হয়েছে। আপনার ট্র্যাকিং নম্বর: <strong>'+esc(code)+'</strong>';$("#fullCheckoutForm").reset();render();
-updateCheckoutSummary();
-loadDeliveryConfig();$("#checkout").style.display="block";$("#checkoutStatus").scrollIntoView({behavior:"smooth"});
+  await batch.commit();localStorage.setItem(key,"[]");$("#fullCheckoutForm").reset();render();updateCheckoutSummary();showOrderSuccess(code);
  }catch(err){console.error(err);$("#checkoutStatus").textContent=err.message||"অর্ডার জমা দেওয়া যায়নি। আবার চেষ্টা করুন."}
  finally{btn.disabled=false;btn.textContent="অর্ডার কনফার্ম করুন"}
 });
