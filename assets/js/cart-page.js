@@ -5,7 +5,7 @@ const read=()=>{try{return JSON.parse(localStorage.getItem(key)||"[]")}catch{ret
 const money=n=>"৳"+Number(n||0).toLocaleString("en-US");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let cart=read();
-let deliveryConfig={codEnabled:true,defaultCharge:120,areas:[]};
+let deliveryConfig={codEnabled:true,defaultCharge:0,areas:[]};
 let deliveryConfigReady=false;
 function total(){return cart.reduce((n,x)=>n+Number(x.price||0)*Number(x.quantity||1),0)}
 function selectedDelivery(){const select=$("#deliveryArea"),name=select?.value||"";const match=(deliveryConfig.areas||[]).find(a=>a.name===name);return{name,charge:match?Math.max(0,Number(match.charge)||0):Math.max(0,Number(deliveryConfig.defaultCharge)||0)}}
