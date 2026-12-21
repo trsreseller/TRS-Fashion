@@ -528,3 +528,87 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   width:100%!important;
  }
 }
+
+
+/* Checkout page: larger, clearer controls and standard Bengali typography */
+#checkout{
+ margin-top:34px!important;
+ padding:clamp(20px,3.5vw,34px)!important;
+ border:1px solid #e6e6e6!important;
+ background:#fff!important;
+}
+#checkout h2{
+ font-size:clamp(25px,3vw,32px)!important;
+ line-height:1.45!important;
+ margin:0 0 25px!important;
+ font-family:"Noto Sans Bengali","Noto Sans",system-ui,sans-serif!important;
+ font-weight:600!important;
+}
+#checkout .checkout-fields{gap:20px 18px!important}
+#checkout .checkout-fields label{
+ gap:9px!important;
+ font-size:16px!important;
+ line-height:1.6!important;
+ color:#222!important;
+ font-family:"Noto Sans Bengali","Noto Sans",system-ui,sans-serif!important;
+ font-weight:400!important;
+}
+#checkout .checkout-fields input,
+#checkout .checkout-fields textarea,
+#checkout .checkout-fields select{
+ min-height:56px!important;
+ padding:14px 16px!important;
+ font-size:17px!important;
+ line-height:1.5!important;
+ border:1px solid #d4d4d4!important;
+ border-radius:4px!important;
+ font-family:"Noto Sans Bengali","Noto Sans",system-ui,sans-serif!important;
+ font-weight:400!important;
+}
+#checkout .checkout-fields textarea{min-height:112px!important}
+#checkout .checkout-fields input::placeholder,
+#checkout .checkout-fields textarea::placeholder{font-size:16px!important;color:#888!important}
+#checkout .checkout-summary{
+ margin-top:20px!important;
+ padding:19px 0!important;
+ font-size:17px!important;
+ line-height:1.6!important;
+ font-family:"Noto Sans Bengali","Noto Sans",system-ui,sans-serif!important;
+}
+#checkout .checkout-summary strong{font-size:21px!important;font-weight:600!important}
+#checkout .checkout-summary:last-of-type{border-bottom:1px solid #ddd}
+#checkout .checkout-note{
+ margin:18px 0!important;
+ font-size:15px!important;
+ line-height:1.9!important;
+ font-family:"Noto Sans Bengali","Noto Sans",system-ui,sans-serif!important;
+ font-weight:400!important;
+}
+#checkout .submit-order{
+ min-height:58px!important;
+ padding:15px 22px!important;
+ font-size:18px!important;
+ line-height:1.5!important;
+ font-family:"Noto Sans Bengali","Noto Sans",system-ui,sans-serif!important;
+ font-weight:600!important;
+ border-radius:4px!important;
+}
+#checkout .status-message{
+ font-size:15px!important;
+ line-height:1.8!important;
+ font-family:"Noto Sans Bengali","Noto Sans",system-ui,sans-serif!important;
+}
+@media(max-width:700px){
+ #checkout{padding:20px 16px!important;margin-top:26px!important}
+ #checkout h2{font-size:25px!important;margin-bottom:21px!important}
+ #checkout .checkout-fields{grid-template-columns:1fr!important;gap:17px!important}
+ #checkout .checkout-fields label{font-size:16px!important}
+ #checkout .checkout-fields input,
+ #checkout .checkout-fields textarea,
+ #checkout .checkout-fields select{min-height:55px!important;font-size:17px!important;padding:14px!important}
+ #checkout .checkout-fields textarea{min-height:105px!important}
+ #checkout .checkout-summary{font-size:16px!important;padding:17px 0!important}
+ #checkout .checkout-summary strong{font-size:20px!important}
+ #checkout .checkout-note{font-size:15px!important}
+ #checkout .submit-order{min-height:58px!important;font-size:18px!important}
+}
