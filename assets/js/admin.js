@@ -162,7 +162,7 @@ async function loadDeliverySupport(){
   $("#deliveryCodEnabled").checked=d.codEnabled!==false;
   $("#deliveryNonRefundable").checked=d.nonRefundable===true;
   $("#deliveryMode").value=["zones","districts","upazilas"].includes(d.mode)?d.mode:"zones";
-  $("#deliveryDefaultCharge").value=Number(d.defaultCharge??120);
+  $("#deliveryDefaultCharge").value=Number(d.defaultCharge??0);
   deliveryAreas=Array.isArray(d.areas)?d.areas.filter(a=>a&&typeof a.name==="string").map(a=>({name:a.name,charge:Math.max(0,Number(a.charge)||0)})):[];
   renderDeliveryAreas();updateDeliveryAreaLabel();
   const c=courierSnap.exists()?courierSnap.data():{};
