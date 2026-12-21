@@ -32,7 +32,7 @@ function render(){
  host.innerHTML='<div class="full-cart-layout"><div class="full-cart-list">'+rows+'</div><aside class="cart-summary-card"><h2>অর্ডারের সারাংশ</h2><div class="cart-summary-line"><span>পণ্যের সংখ্যা</span><strong>'+cart.reduce((n,x)=>n+Number(x.quantity||1),0).toLocaleString("en-US")+'</strong></div><div class="cart-summary-line"><span>সাবটোটাল</span><strong>'+money(total())+'</strong></div><div class="cart-summary-line"><span>ডেলিভারি চার্জ</span><span>অর্ডার নিশ্চিতের সময় জানানো হবে</span></div><div class="cart-summary-line"><strong>সর্বমোট</strong><strong>'+money(total())+'</strong></div><button class="primary-button" id="showCheckout">অর্ডার সম্পন্ন করুন</button><a class="cart-continue" href="products.html">কেনাকাটা চালিয়ে যান</a></aside></div>';
  host.querySelectorAll("[data-q]").forEach(button=>button.onclick=()=>{const next=read(),i=Number(button.dataset.q);next[i].quantity=Math.max(1,Number(next[i].quantity||1)+Number(button.dataset.d));save(next)});
  host.querySelectorAll("[data-r]").forEach(button=>button.onclick=()=>{const next=read();next.splice(Number(button.dataset.r),1);save(next)});
- $("#showCheckout").onclick=async()=>{if(deliveryConfigPromise)await deliveryConfigPromise;$("#checkout").style.display="block";applyDeliveryOptions();updateCheckoutSummary();$("#checkout").scrollIntoView({behavior:"smooth"})};
+ $("#showCheckout").onclick=async()=>{cart=read();updateCheckoutSummary();if(deliveryConfigPromise)await deliveryConfigPromise;$("#checkout").style.display="block";applyDeliveryOptions();updateCheckoutSummary();$("#checkout").scrollIntoView({behavior:"smooth"})};
  if(location.hash==="#checkout"&&cart.length){$("#checkout").style.display="block";if(deliveryConfigReady){applyDeliveryOptions();updateCheckoutSummary()}setTimeout(()=>$("#checkout").scrollIntoView({behavior:"smooth"}),180)}
 }
 $("#deliveryArea").addEventListener("change",updateCheckoutSummary);
@@ -52,6 +52,7 @@ $("#checkout").addEventListener("submit",async e=>{
   const ref=doc(collection(db,"orders")),batch=writeBatch(db);
   batch.set(ref,order);batch.set(doc(db,"orderTracking",code),{orderId:ref.id,status:"Pending",phoneHash,itemCount:order.itemCount,subtotal:order.subtotal,createdAt:serverTimestamp()});
   await batch.commit();localStorage.setItem(key,"[]");$("#checkoutStatus").innerHTML='অর্ডার সফলভাবে জমা হয়েছে। আপনার ট্র্যাকিং নম্বর: <strong>'+esc(code)+'</strong>';$("#fullCheckoutForm").reset();render();
+updateCheckoutSummary();
 loadDeliveryConfig();$("#checkout").style.display="block";$("#checkoutStatus").scrollIntoView({behavior:"smooth"});
  }catch(err){console.error(err);$("#checkoutStatus").textContent=err.message||"অর্ডার জমা দেওয়া যায়নি। আবার চেষ্টা করুন."}
  finally{btn.disabled=false;btn.textContent="অর্ডার কনফার্ম করুন"}
