@@ -524,7 +524,7 @@ html,body,body *,body *::before,body *::after{font-family:"Noto Sans Bengali","N
 .order-edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
 .order-edit-grid label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:600;color:#444}
 .order-edit-grid label.wide{grid-column:1/-1}
-.order-edit-grid input,.order-edit-grid textarea{width:100%;border:1px solid #ddd;border-radius:8px;padding:11px 12px;font:400 14px/1.5 inherit;background:#fff;color:#171717;min-height:43px}
+.order-edit-grid input,.order-edit-grid textarea{width:100%;border:1px solid #ddd;border-radius:8px;padding:11px 12px;font-family:inherit;font-size:14px;line-height:1.5;font-weight:400;background:#fff;color:#171717;min-height:43px}
 .order-edit-grid textarea{resize:vertical}
 .order-detail-form-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:15px}
 .order-detail-form-actions span{font-size:12px;color:#666}
