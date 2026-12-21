@@ -1,11 +1,15 @@
 import{db}from"./firebase.js";
-import{collection,doc,writeBatch,serverTimestamp}from"https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+import{collection,doc,writeBatch,serverTimestamp,getDoc}from"https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
 const $=s=>document.querySelector(s),key="trsFashionCart";
 const read=()=>{try{return JSON.parse(localStorage.getItem(key)||"[]")}catch{return []}};
 const money=n=>"৳"+Number(n||0).toLocaleString("en-US");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let cart=read();
+let cart=read();\nlet deliveryConfig={codEnabled:true,defaultCharge:120,areas:[]};\nlet deliveryConfigReady=false;
 function total(){return cart.reduce((n,x)=>n+Number(x.price||0)*Number(x.quantity||1),0)}
+function selectedDelivery(){const select=$("#deliveryArea"),name=select?.value||"";const match=(deliveryConfig.areas||[]).find(a=>a.name===name);return{name,charge:match?Math.max(0,Number(match.charge)||0):Math.max(0,Number(deliveryConfig.defaultCharge)||0)}}
+function updateCheckoutSummary(){const fee=selectedDelivery().charge,subtotal=total();if($("#checkoutSubtotal"))$("#checkoutSubtotal").textContent=money(subtotal);if($("#checkoutDeliveryCharge"))$("#checkoutDeliveryCharge").textContent=money(fee);if($("#checkoutTotal"))$("#checkoutTotal").textContent=money(subtotal+fee);const btn=$("#fullCheckoutForm [type=submit]");if(btn){btn.disabled=deliveryConfig.codEnabled===false;btn.textContent=deliveryConfig.codEnabled===false?"Cash on Delivery বন্ধ":"অর্ডার কনফার্ম করুন"}if($("#checkoutPaymentNote"))$("#checkoutPaymentNote").textContent=deliveryConfig.codEnabled===false?"দুঃখিত, বর্তমানে Cash on Delivery বন্ধ রয়েছে। অর্ডার নেওয়া যাচ্ছে না.":"পেমেন্ট: ক্যাশ অন ডেলিভারি। ডেলিভারি চার্জ এলাকাভেদে নির্ধারিত।"}
+function applyDeliveryOptions(){const select=$("#deliveryArea");if(!select)return;const previous=select.value;const areas=Array.isArray(deliveryConfig.areas)?deliveryConfig.areas:[];const choices=areas.length?areas:[{name:"Inside Dhaka",charge:deliveryConfig.defaultCharge},{name:"Outside Dhaka",charge:deliveryConfig.defaultCharge}];select.innerHTML='<option value="">এলাকা নির্বাচন করুন</option>'+choices.map(a=>'<option value="'+esc(a.name)+'">'+esc(a.name==='Inside Dhaka'?'ঢাকার ভিতরে':a.name==='Outside Dhaka'?'ঢাকার বাইরে':a.name)+' · '+money(a.charge)+'</option>').join("");if(choices.some(a=>a.name===previous))select.value=previous;updateCheckoutSummary()}
+async function loadDeliveryConfig(){try{const snap=await getDoc(doc(db,"storeSettings","deliveryCharges"));if(snap.exists()){const data=snap.data();deliveryConfig={codEnabled:data.codEnabled!==false,defaultCharge:Math.max(0,Number(data.defaultCharge)||0),areas:Array.isArray(data.areas)?data.areas.filter(a=>a&&typeof a.name==="string").map(a=>({name:a.name,charge:Math.max(0,Number(a.charge)||0)})):[]}}}catch(err){console.error("Delivery settings unavailable; using default checkout delivery settings.",err)}finally{deliveryConfigReady=true;applyDeliveryOptions()}}
 function save(next){localStorage.setItem(key,JSON.stringify(next));render()}
 function render(){
  cart=read();
@@ -23,10 +27,10 @@ function render(){
  host.innerHTML='<div class="full-cart-layout"><div class="full-cart-list">'+rows+'</div><aside class="cart-summary-card"><h2>অর্ডারের সারাংশ</h2><div class="cart-summary-line"><span>পণ্যের সংখ্যা</span><strong>'+cart.reduce((n,x)=>n+Number(x.quantity||1),0).toLocaleString("en-US")+'</strong></div><div class="cart-summary-line"><span>সাবটোটাল</span><strong>'+money(total())+'</strong></div><div class="cart-summary-line"><span>ডেলিভারি চার্জ</span><span>অর্ডার নিশ্চিতের সময় জানানো হবে</span></div><div class="cart-summary-line"><strong>সর্বমোট</strong><strong>'+money(total())+'</strong></div><button class="primary-button" id="showCheckout">অর্ডার সম্পন্ন করুন</button><a class="cart-continue" href="products.html">কেনাকাটা চালিয়ে যান</a></aside></div>';
  host.querySelectorAll("[data-q]").forEach(button=>button.onclick=()=>{const next=read(),i=Number(button.dataset.q);next[i].quantity=Math.max(1,Number(next[i].quantity||1)+Number(button.dataset.d));save(next)});
  host.querySelectorAll("[data-r]").forEach(button=>button.onclick=()=>{const next=read();next.splice(Number(button.dataset.r),1);save(next)});
- $("#showCheckout").onclick=()=>{$("#checkout").style.display="block";$("#checkoutTotal").textContent=money(total());$("#checkout").scrollIntoView({behavior:"smooth"})};
- if(location.hash==="#checkout"&&cart.length){$("#checkout").style.display="block";$("#checkoutTotal").textContent=money(total());setTimeout(()=>$("#checkout").scrollIntoView({behavior:"smooth"}),180)}
+ $("#showCheckout").onclick=()=>{$("#checkout").style.display="block";updateCheckoutSummary();$("#checkout").scrollIntoView({behavior:"smooth"})};
+ if(location.hash==="#checkout"&&cart.length){$("#checkout").style.display="block";updateCheckoutSummary();setTimeout(()=>$("#checkout").scrollIntoView({behavior:"smooth"}),180)}
 }
-$("#checkout").addEventListener("submit",async e=>{
+$("#deliveryArea").addEventListener("change",updateCheckoutSummary);\n$("#checkout").addEventListener("submit",async e=>{
  if(e.target.id!=="fullCheckoutForm")return;
  e.preventDefault();cart=read();if(!cart.length)return;
  const phone=$("#customerPhone").value.replace(/[\s-]/g,"");
@@ -38,10 +42,10 @@ $("#checkout").addEventListener("submit",async e=>{
   const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(phone));
   const phoneHash=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("");
   const orderItems=cart.map(item=>({productId:String(item.id),name:String(item.name),quantity:Number(item.quantity)||1,unitPrice:Number(item.price)||0,selectedVariants:Array.isArray(item.selectedVariants)?item.selectedVariants:[],variantSignature:String(item.variantSignature||"")}));
-  const order={trackingCode:code,customerName:$("#customerName").value.trim(),customerPhone:phone,customerAddress:$("#customerAddress").value.trim(),deliveryArea:$("#deliveryArea").value,items:orderItems,itemCount:cart.reduce((n,item)=>n+Number(item.quantity||1),0),subtotal:total(),status:"Pending",paymentMethod:"Cash on Delivery",createdAt:serverTimestamp()};
+  const selected=selectedDelivery();if(!selected.name)throw new Error("ডেলিভারি এলাকা নির্বাচন করুন।");if(deliveryConfig.codEnabled===false)throw new Error("বর্তমানে Cash on Delivery বন্ধ রয়েছে।");const subtotal=total(),deliveryCharge=selected.charge;const order={trackingCode:code,customerName:$("#customerName").value.trim(),customerPhone:phone,customerAddress:$("#customerAddress").value.trim(),deliveryArea:selected.name,deliveryCharge,totalAmount:subtotal+deliveryCharge,items:orderItems,itemCount:cart.reduce((n,item)=>n+Number(item.quantity||1),0),subtotal,status:"Pending",paymentMethod:"Cash on Delivery",createdAt:serverTimestamp()};
   const ref=doc(collection(db,"orders")),batch=writeBatch(db);
   batch.set(ref,order);batch.set(doc(db,"orderTracking",code),{orderId:ref.id,status:"Pending",phoneHash,itemCount:order.itemCount,subtotal:order.subtotal,createdAt:serverTimestamp()});
-  await batch.commit();localStorage.setItem(key,"[]");$("#checkoutStatus").innerHTML='অর্ডার সফলভাবে জমা হয়েছে। আপনার ট্র্যাকিং নম্বর: <strong>'+esc(code)+'</strong>';$("#fullCheckoutForm").reset();render();$("#checkout").style.display="block";$("#checkoutStatus").scrollIntoView({behavior:"smooth"});
+  await batch.commit();localStorage.setItem(key,"[]");$("#checkoutStatus").innerHTML='অর্ডার সফলভাবে জমা হয়েছে। আপনার ট্র্যাকিং নম্বর: <strong>'+esc(code)+'</strong>';$("#fullCheckoutForm").reset();render();\nloadDeliveryConfig();$("#checkout").style.display="block";$("#checkoutStatus").scrollIntoView({behavior:"smooth"});
  }catch(err){console.error(err);$("#checkoutStatus").textContent="অর্ডার জমা দেওয়া যায়নি। আবার চেষ্টা করুন."}
  finally{btn.disabled=false;btn.textContent="অর্ডার কনফার্ম করুন"}
 });
