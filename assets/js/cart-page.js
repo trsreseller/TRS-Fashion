@@ -10,7 +10,7 @@ let deliveryConfigReady=false;
 let deliveryConfigConfigured=false;
 let deliveryConfigPromise;
 const deliveryText=n=>Number(n)<=0?"Free":money(n);
-function total(){return cart.reduce((n,x)=>n+Number(x.price||0)*Number(x.quantity||1),0)}
+function total(){cart=read();return cart.reduce((n,x)=>{const unit=Number(x.price??x.unitPrice??x.salePrice??x.sellPrice??0);return n+(Number.isFinite(unit)?unit:0)*Math.max(1,Number(x.quantity)||1)},0)}
 function selectedDelivery(){const select=$("#deliveryArea"),name=select?.value||"";const match=(deliveryConfig.areas||[]).find(a=>a.name===name);return{name,charge:match?Math.max(0,Number(match.charge)||0):Math.max(0,Number(deliveryConfig.defaultCharge)||0)}}
 function updateCheckoutSummary(){const fee=selectedDelivery().charge,subtotal=total();if($("#checkoutSubtotal"))$("#checkoutSubtotal").textContent=money(subtotal);if($("#checkoutDeliveryCharge"))$("#checkoutDeliveryCharge").textContent=deliveryText(fee);if($("#checkoutTotal"))$("#checkoutTotal").textContent=money(subtotal+fee);const btn=$("#fullCheckoutForm [type=submit]");if(btn){btn.disabled=deliveryConfig.codEnabled===false;btn.textContent=deliveryConfig.codEnabled===false?"Cash on Delivery বন্ধ":"অর্ডার কনফার্ম করুন"}if($("#checkoutPaymentNote"))$("#checkoutPaymentNote").textContent=deliveryConfig.codEnabled===false?"দুঃখিত, বর্তমানে Cash on Delivery বন্ধ রয়েছে। অর্ডার নেওয়া যাচ্ছে না.":(deliveryConfig.nonRefundable?"পেমেন্ট: ক্যাশ অন ডেলিভারি। ডেলিভারি চার্জ বাতিল বা রিটার্নে ফেরতযোগ্য নয়।":"পেমেন্ট: ক্যাশ অন ডেলিভারি। ডেলিভারি চার্জ এলাকাভেদে নির্ধারিত।")}
 function applyDeliveryOptions(){const select=$("#deliveryArea");if(!select)return;const previous=select.value;const areas=Array.isArray(deliveryConfig.areas)?deliveryConfig.areas:[];const choices=areas.length?areas:[{name:"Inside Dhaka",charge:deliveryConfig.defaultCharge},{name:"Outside Dhaka",charge:deliveryConfig.defaultCharge}];select.innerHTML='<option value="">এলাকা নির্বাচন করুন</option>'+choices.map(a=>'<option value="'+esc(a.name)+'">'+esc(a.name==='Inside Dhaka'?'ঢাকার ভিতরে':a.name==='Outside Dhaka'?'ঢাকার বাইরে':a.name)+' · '+deliveryText(a.charge)+'</option>').join("");if(choices.some(a=>a.name===previous))select.value=previous;updateCheckoutSummary()}
@@ -32,13 +32,13 @@ function render(){
  host.innerHTML='<div class="full-cart-layout"><div class="full-cart-list">'+rows+'</div><aside class="cart-summary-card"><h2>অর্ডারের সারাংশ</h2><div class="cart-summary-line"><span>পণ্যের সংখ্যা</span><strong>'+cart.reduce((n,x)=>n+Number(x.quantity||1),0).toLocaleString("en-US")+'</strong></div><div class="cart-summary-line"><span>সাবটোটাল</span><strong>'+money(total())+'</strong></div><div class="cart-summary-line"><span>ডেলিভারি চার্জ</span><span>অর্ডার নিশ্চিতের সময় জানানো হবে</span></div><div class="cart-summary-line"><strong>সর্বমোট</strong><strong>'+money(total())+'</strong></div><button class="primary-button" id="showCheckout">অর্ডার সম্পন্ন করুন</button><a class="cart-continue" href="products.html">কেনাকাটা চালিয়ে যান</a></aside></div>';
  host.querySelectorAll("[data-q]").forEach(button=>button.onclick=()=>{const next=read(),i=Number(button.dataset.q);next[i].quantity=Math.max(1,Number(next[i].quantity||1)+Number(button.dataset.d));save(next)});
  host.querySelectorAll("[data-r]").forEach(button=>button.onclick=()=>{const next=read();next.splice(Number(button.dataset.r),1);save(next)});
- $("#showCheckout").onclick=async()=>{cart=read();updateCheckoutSummary();if(deliveryConfigPromise)await deliveryConfigPromise;$("#checkout").style.display="block";applyDeliveryOptions();updateCheckoutSummary();$("#checkout").scrollIntoView({behavior:"smooth"})};
- if(location.hash==="#checkout"&&cart.length){$("#checkout").style.display="block";if(deliveryConfigReady){applyDeliveryOptions();updateCheckoutSummary()}setTimeout(()=>$("#checkout").scrollIntoView({behavior:"smooth"}),180)}
+ $("#showCheckout").onclick=async()=>{$("#checkout").style.display="block";cart=read();updateCheckoutSummary();if(deliveryConfigPromise)await deliveryConfigPromise;applyDeliveryOptions();updateCheckoutSummary();$("#checkout").scrollIntoView({behavior:"smooth"})};
+ if(location.hash==="#checkout"&&cart.length){$("#checkout").style.display="block";cart=read();updateCheckoutSummary();if(deliveryConfigReady){applyDeliveryOptions();updateCheckoutSummary()}setTimeout(()=>$("#checkout").scrollIntoView({behavior:"smooth"}),180)}
 }
 $("#deliveryArea").addEventListener("change",updateCheckoutSummary);
 $("#checkout").addEventListener("submit",async e=>{
  if(e.target.id!=="fullCheckoutForm")return;
- e.preventDefault();cart=read();if(!cart.length)return;
+ e.preventDefault();if(deliveryConfigPromise)await deliveryConfigPromise;cart=read();if(!cart.length)return;
  const phone=$("#customerPhone").value.replace(/[\s-]/g,"");
  if(!/^(\+?88)?01[3-9]\d{8}$/.test(phone)){$("#checkoutStatus").textContent="সঠিক বাংলাদেশি মোবাইল নম্বর লিখুন।";return}
  const btn=e.target.querySelector('[type="submit"]');btn.disabled=true;btn.textContent="অর্ডার পাঠানো হচ্ছে...";
@@ -59,3 +59,5 @@ loadDeliveryConfig();$("#checkout").style.display="block";$("#checkoutStatus").s
 });
 if($("#year"))$("#year").textContent=new Date().getFullYear();
 render();
+updateCheckoutSummary();
+deliveryConfigPromise=loadDeliveryConfig();
