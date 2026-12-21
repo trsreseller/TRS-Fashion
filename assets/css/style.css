@@ -625,3 +625,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 #checkout .delivery-area-choice strong{font:600 16px/1.4 Roboto,"Noto Sans",system-ui,sans-serif;white-space:nowrap}
 #checkout .delivery-area-choice:focus-visible{outline:2px solid #111;outline-offset:3px}
 @media(max-width:700px){#checkout .delivery-area-choices{grid-template-columns:1fr;gap:10px}#checkout .delivery-area-choice{min-height:60px;font-size:16px}}
+
+
+/* Site-wide standard Bengali typography */
+html,body,body *,body *::before,body *::after{font-family:"Noto Sans Bengali","Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif!important}
