@@ -12,9 +12,35 @@ let deliveryConfigPromise;
 const deliveryText=n=>Number(n)<=0?"Free":money(n);
 function total(){cart=read();return cart.reduce((n,x)=>{const unit=Number(x.price??x.unitPrice??x.salePrice??x.sellPrice??0);return n+(Number.isFinite(unit)?unit:0)*Math.max(1,Number(x.quantity)||1)},0)}
 function selectedDelivery(){const select=$("#deliveryArea"),name=select?.value||"";if(!name)return{name:"",charge:0};const match=(deliveryConfig.areas||[]).find(a=>a.name===name);return{name,charge:match?Math.max(0,Number(match.charge)||0):Math.max(0,Number(deliveryConfig.defaultCharge)||0)}}
-function updateCheckoutSummary(){const fee=selectedDelivery().charge,subtotal=total();if($("#checkoutSubtotal"))$("#checkoutSubtotal").textContent=money(subtotal);if($("#checkoutDeliveryCharge"))$("#checkoutDeliveryCharge").textContent=selectedDelivery().name?deliveryText(fee):money(0);if($("#checkoutTotal"))$("#checkoutTotal").textContent=money(subtotal+fee);const btn=$("#fullCheckoutForm [type=submit]");if(btn){btn.disabled=deliveryConfig.codEnabled===false;btn.textContent=deliveryConfig.codEnabled===false?"Cash on Delivery বন্ধ":"অর্ডার কনফার্ম করুন"}if($("#checkoutPaymentNote"))$("#checkoutPaymentNote").textContent=deliveryConfig.codEnabled===false?"দুঃখিত, বর্তমানে Cash on Delivery বন্ধ রয়েছে। অর্ডার নেওয়া যাচ্ছে না.":(deliveryConfig.nonRefundable?"পেমেন্ট: ক্যাশ অন ডেলিভারি। ডেলিভারি চার্জ বাতিল বা রিটার্নে ফেরতযোগ্য নয়।":"পেমেন্ট: ক্যাশ অন ডেলিভারি। ডেলিভারি চার্জ এলাকাভেদে নির্ধারিত।")}
-function applyDeliveryOptions(){const select=$("#deliveryArea"),wrap=$("#deliveryAreaChoices");if(!select||!wrap)return;const previous=select.value;const areas=Array.isArray(deliveryConfig.areas)?deliveryConfig.areas:[];const choices=areas.length?areas:[{name:"Inside Dhaka",charge:deliveryConfig.defaultCharge},{name:"Outside Dhaka",charge:deliveryConfig.defaultCharge}];select.innerHTML='<option value="">এলাকা নির্বাচন করুন</option>'+choices.map(a=>'<option value="'+esc(a.name)+'">'+esc(a.name)+'</option>').join("");if(choices.some(a=>a.name===previous))select.value=previous;wrap.innerHTML=choices.map((a,i)=>'<button type="button" class="delivery-area-choice'+(select.value===a.name?" selected":"") +'" data-area="'+esc(a.name)+'" aria-pressed="'+(select.value===a.name)+'"><span class="delivery-area-radio"></span><span class="delivery-area-name">'+esc(a.name==='Inside Dhaka'?'ঢাকার ভিতরে':a.name==='Outside Dhaka'?'ঢাকার বাইরে':a.name)+'</span><strong>'+deliveryText(a.charge)+'</strong></button>').join("");updateCheckoutSummary()}
-async function loadDeliveryConfig(){try{const snap=await getDoc(doc(db,"storeSettings","deliveryCharges"));if(snap.exists()){deliveryConfigConfigured=true;const data=snap.data();deliveryConfig={codEnabled:data.codEnabled!==false,nonRefundable:data.nonRefundable===true,defaultCharge:Math.max(0,Number(data.defaultCharge)||0),areas:Array.isArray(data.areas)?data.areas.filter(a=>a&&typeof a.name==="string").map(a=>({name:a.name,charge:Math.max(0,Number(a.charge)||0)})):[]}}}catch(err){console.error("Delivery settings unavailable; using default checkout delivery settings.",err)}finally{deliveryConfigReady=true;applyDeliveryOptions()}}
+function updateCheckoutSummary(){
+ const selected=selectedDelivery(),fee=selected.charge,subtotal=total();
+ if($("#checkoutSubtotal"))$("#checkoutSubtotal").textContent=money(subtotal);
+ if($("#checkoutDeliveryCharge"))$("#checkoutDeliveryCharge").textContent=selected.name?deliveryText(fee):money(0);
+ if($("#checkoutTotal"))$("#checkoutTotal").textContent=money(subtotal+fee);
+ const btn=$("#fullCheckoutForm [type=submit]");
+ if(btn){const unavailable=!deliveryConfigConfigured||!deliveryConfig.areas.length;btn.disabled=deliveryConfig.codEnabled===false||unavailable||!selected.name;btn.textContent=deliveryConfig.codEnabled===false?"Cash on Delivery বন্ধ":unavailable?"Delivery Area সেট করা হয়নি":"অর্ডার কনফার্ম করুন"}
+ if($("#checkoutPaymentNote"))$("#checkoutPaymentNote").textContent=deliveryConfig.codEnabled===false?"দুঃখিত, বর্তমানে Cash on Delivery বন্ধ রয়েছে। অর্ডার নেওয়া যাচ্ছে না.":(!deliveryConfigConfigured||!deliveryConfig.areas.length?"দুঃখিত, বর্তমানে ডেলিভারি এলাকা নির্ধারণ করা হয়নি। পরে আবার চেষ্টা করুন।":(deliveryConfig.nonRefundable?"পেমেন্ট: ক্যাশ অন ডেলিভারি। ডেলিভারি চার্জ বাতিল বা রিটার্নে ফেরতযোগ্য নয়।":"পেমেন্ট: ক্যাশ অন ডেলিভারি। ডেলিভারি চার্জ এলাকাভেদে নির্ধারিত।"))
+}
+function applyDeliveryOptions(){
+ const select=$("#deliveryArea"),wrap=$("#deliveryAreaChoices");if(!select||!wrap)return;
+ const previous=select.value,choices=Array.isArray(deliveryConfig.areas)?deliveryConfig.areas:[];
+ select.innerHTML='<option value="">এলাকা নির্বাচন করুন</option>'+choices.map(a=>'<option value="'+esc(a.name)+'">'+esc(a.name)+'</option>').join("");
+ if(choices.some(a=>a.name===previous))select.value=previous;
+ wrap.innerHTML=choices.length?choices.map(a=>'<button type="button" class="delivery-area-choice'+(select.value===a.name?" selected":"")+'" data-area="'+esc(a.name)+'" aria-pressed="'+(select.value===a.name)+'"><span class="delivery-area-radio"></span><span class="delivery-area-name">'+esc(a.name)+'</span><strong>'+deliveryText(a.charge)+'</strong></button>').join(""):'<p class="delivery-area-unavailable">দুঃখিত, এখনো ডেলিভারি এলাকা নির্ধারণ করা হয়নি।</p>';
+ updateCheckoutSummary()
+}
+async function loadDeliveryConfig(){
+ deliveryConfigConfigured=false;
+ try{
+  const snap=await getDoc(doc(db,"storeSettings","deliveryCharges"));
+  if(snap.exists()){
+   const data=snap.data();
+   deliveryConfig={codEnabled:data.codEnabled!==false,nonRefundable:data.nonRefundable===true,defaultCharge:Math.max(0,Number(data.defaultCharge)||0),areas:Array.isArray(data.areas)?data.areas.filter(a=>a&&typeof a.name==="string").map(a=>({name:a.name,charge:Math.max(0,Number(a.charge)||0)})):[]};
+   deliveryConfigConfigured=deliveryConfig.areas.length>0;
+  }
+ }catch(err){console.error("Delivery settings unavailable:",err);deliveryConfig={codEnabled:true,nonRefundable:false,defaultCharge:0,areas:[]}}
+ finally{deliveryConfigReady=true;applyDeliveryOptions()}
+}
 function save(next){localStorage.setItem(key,JSON.stringify(next));render()}
 function render(){
  cart=read();
