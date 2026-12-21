@@ -629,3 +629,67 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 /* Site-wide standard Bengali typography */
 html,body,body *,body *::before,body *::after{font-family:"Noto Sans Bengali","Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif!important}
+
+
+/* Site-wide larger storefront sizing to match the checkout experience */
+body{font-size:16px;line-height:1.65}
+.site-header{height:80px}
+.brand{font-size:25px;letter-spacing:2.2px}
+.header-icon{width:50px;height:50px}
+.header-icon svg{width:27px;height:27px}
+.hero-banner{height:clamp(220px,36vw,500px)}
+.section-wrap{padding:clamp(46px,5.5vw,82px) var(--gutter)}
+.section-title{font-size:clamp(27px,2.5vw,35px);line-height:1.4}
+.category-section .section-title{margin-bottom:28px}
+.category-grid{gap:18px}
+.category-tile{min-height:145px;padding:23px;gap:8px}
+.category-tile strong{font-size:20px;line-height:1.55}
+.category-tile small{font-size:13px}
+.product-grid{gap:34px 20px}
+.product-info{padding-top:15px}
+.product-info h3{font-size:17px;line-height:1.6;margin-bottom:9px}
+.product-price{font-size:18px}
+.old-price{font-size:14px}
+.discount-badge{font-size:13px;padding:6px 11px}
+.product-actions{gap:10px;margin-top:15px}
+.add-button,.order-button,.primary-button{min-height:48px;padding:12px 14px;font-size:15px}
+.shop-tools input,.shop-tools select{min-height:48px;font-size:15px}
+.footer-main{gap:40px;padding-bottom:46px}
+.footer-column h3{font-size:18px}
+.footer-column a,.footer-column p{font-size:14px;line-height:1.9}
+.payment-method{font-size:14px}
+.footer-bottom{font-size:13px;padding-top:20px}
+.site-footer{padding-top:42px}
+.empty-state,.loading-state{font-size:16px;padding:55px 20px}
+@media(max-width:900px){
+ .section-wrap{padding:42px 22px}
+ .section-title{font-size:28px}
+ .product-grid{gap:28px 15px}
+ .product-info h3{font-size:16px}
+ .product-price{font-size:17px}
+}
+@media(max-width:700px){
+ .site-header{height:72px;padding:0 16px}
+ .brand{font-size:21px;letter-spacing:1.7px}
+ .header-icon{width:45px;height:45px}
+ .header-icon svg{width:24px;height:24px}
+ .hero-banner{height:clamp(190px,54vw,320px)}
+ .section-wrap{padding:38px 16px}
+ .section-title{font-size:25px;line-height:1.45}
+ .category-grid{gap:12px}
+ .category-tile{min-height:125px;padding:15px 10px}
+ .category-tile strong{font-size:17px}
+ .category-tile small{font-size:12px}
+ .product-grid{gap:25px 12px}
+ .product-info{padding-top:12px}
+ .product-info h3{font-size:14px;line-height:1.55}
+ .product-price{font-size:16px}
+ .old-price{font-size:12px}
+ .discount-badge{font-size:11px;padding:5px 8px}
+ .product-actions{gap:6px;margin-top:12px}
+ .add-button,.order-button,.primary-button{min-height:44px;padding:9px 7px;font-size:12px}
+ .footer-main{gap:26px;padding-bottom:32px}
+ .footer-column h3{font-size:16px}
+ .footer-column a,.footer-column p{font-size:13px}
+ .footer-bottom{font-size:11px}
+}
