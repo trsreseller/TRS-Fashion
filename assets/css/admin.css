@@ -483,3 +483,7 @@ body{--admin-font-scale:1.14}
 #deliverySupportPage .form-actions .primary-button:hover,#deliverySupportPage .delivery-add-button:hover{background:#333!important;border-color:#333!important}
 @media(max-width:1000px){#deliverySupportPage .delivery-support-grid{grid-template-columns:1fr}}
 @media(max-width:600px){#deliverySupportPage .delivery-admin-card{padding:17px}#deliverySupportPage .courier-provider-card,#deliverySupportPage .courier-config-box,#deliverySupportPage .delivery-zone-panel{padding:14px}#deliverySupportPage .delivery-card-heading h2{font-size:20px}#deliverySupportPage .delivery-add-row{grid-template-columns:minmax(0,1fr) minmax(80px,.55fr) 42px;gap:6px}#deliverySupportPage .delivery-add-button{min-width:42px;height:45px}#deliverySupportPage .delivery-zone-charge{width:82px}#deliverySupportPage .delivery-toggle-row{padding:12px}}
+
+
+/* Standard Bengali font across the complete admin workspace */
+html,body,body *,body *::before,body *::after{font-family:"Noto Sans Bengali","Noto Sans",Roboto,"Droid Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important}
