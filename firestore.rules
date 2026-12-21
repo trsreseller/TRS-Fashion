@@ -33,7 +33,7 @@ service cloud.firestore {
     }
     match /orders/{orderId} {
       allow create: if request.resource.data.keys().hasAll(['trackingCode','customerName','customerPhone','customerAddress','deliveryArea','deliveryCharge','deliveryChargeNonRefundable','totalAmount','items','itemCount','subtotal','status','paymentMethod','createdAt'])
-        && request.resource.data.keys().hasOnly(['trackingCode','customerName','customerPhone','customerAddress','deliveryArea','deliveryCharge','totalAmount','items','itemCount','subtotal','status','paymentMethod','createdAt'])
+        && request.resource.data.keys().hasOnly(['trackingCode','customerName','customerPhone','customerAddress','deliveryArea','deliveryCharge','deliveryChargeNonRefundable','totalAmount','items','itemCount','subtotal','status','paymentMethod','createdAt'])
         && request.resource.data.trackingCode is string
         && request.resource.data.trackingCode.matches('^TRS[A-HJ-NP-Z2-9]{10}$')
         && request.resource.data.customerName is string
