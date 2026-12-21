@@ -8,7 +8,7 @@ const loginForm=$("#loginForm");
 loginForm.addEventListener("submit",async e=>{e.preventDefault();e.stopPropagation();const button=loginForm.querySelector("button[type=submit]");const email=$("#adminEmail").value.trim();const password=$("#adminPassword").value;if(!email||!password){status("#loginStatus","Email এবং password দিন।");return}button.disabled=true;button.textContent="Signing in...";status("#loginStatus","Connecting to Firebase Authentication...");try{await signInWithEmailAndPassword(auth,email,password);status("#loginStatus","Signed in. Admin access যাচাই হচ্ছে...")}catch(err){console.error("Admin sign-in failed:",err);const messages={"auth/invalid-credential":"Email অথবা password সঠিক নয়।","auth/user-not-found":"এই email দিয়ে কোনো account পাওয়া যায়নি।","auth/wrong-password":"Password সঠিক নয়।","auth/too-many-requests":"অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।","auth/network-request-failed":"Internet connection বা Firebase network access পরীক্ষা করুন।","auth/invalid-email":"Email address সঠিক নয়।","auth/user-disabled":"এই account disabled করা হয়েছে।"};status("#loginStatus",(messages[err.code]||("Login failed: "+(err.code||err.message||"Unknown error"))));button.disabled=false;button.innerHTML="Sign in <span>→</span>";return}button.disabled=false;button.innerHTML="Sign in <span>→</span>"});
 onAuthStateChanged(auth,async user=>{if(!user){adminVerified=false;showAdmin(false);return}try{adminVerified=await verifyAdmin(user);if(!adminVerified){status("#loginStatus","এই account-এর Admin permission নেই। admins/{uid} document এবং active:true যাচাই করুন।");await signOut(auth);showAdmin(false);return}showAdmin(true);await refreshAll()}catch(e){console.error("Admin verification failed:",e);status("#loginStatus","Admin verification failed: "+(e.code||e.message||"Firestore access error"));adminVerified=false;showAdmin(false);try{await signOut(auth)}catch(signOutError){console.error("Could not clear failed admin session:",signOutError)}}});
 function closeMenu(){$("#adminView").classList.remove("menu-open");$("#menuToggle").setAttribute("aria-expanded","false")}function closeNotifications(){$("#notificationPanel").classList.add("hidden");$("#notificationButton").setAttribute("aria-expanded","false")}
-function openPage(page){const pages=["dashboard","orders","customers","categories","productUpload","allProducts","basicSettings","slider","homepageSections","footerSettings"];if(!adminVerified||!pages.includes(page))return;pages.forEach(p=>$("#"+p+"Page").classList.toggle("hidden",p!==page));document.querySelectorAll(".nav-item[data-page],.nav-subitem[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));closeMenu();closeNotifications();if(page==="categories")loadCategories();if(page==="productUpload"||page==="allProducts"){loadProducts();if(page==="productUpload")renderProductCategoryOptions($("#productCategory").value)}if(page==="basicSettings")loadBasicSettings();if(page==="slider")loadSliders();if(page==="homepageSections")loadHomepageSections();if(page==="footerSettings")loadFooterSettings();if(page==="orders")loadOrders();if(page==="customers")loadCustomers();if(page==="dashboard")renderDashboard()}
+function openPage(page){const pages=["dashboard","orders","customers","categories","productUpload","allProducts","basicSettings","slider","homepageSections","footerSettings","deliverySupport"];if(!adminVerified||!pages.includes(page))return;pages.forEach(p=>$("#"+p+"Page").classList.toggle("hidden",p!==page));document.querySelectorAll(".nav-item[data-page],.nav-subitem[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));closeMenu();closeNotifications();if(page==="categories")loadCategories();if(page==="productUpload"||page==="allProducts"){loadProducts();if(page==="productUpload")renderProductCategoryOptions($("#productCategory").value)}if(page==="basicSettings")loadBasicSettings();if(page==="slider")loadSliders();if(page==="homepageSections")loadHomepageSections();if(page==="footerSettings")loadFooterSettings();if(page==="deliverySupport")loadDeliverySupport();if(page==="orders")loadOrders();if(page==="customers")loadCustomers();if(page==="dashboard")renderDashboard()}
 document.querySelectorAll(".nav-item[data-page],.nav-subitem[data-page]").forEach(b=>b.addEventListener("click",()=>openPage(b.dataset.page)));document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>openPage(b.dataset.go)));
 $("#menuToggle").addEventListener("click",()=>{const opened=!$("#adminView").classList.contains("menu-open");$("#adminView").classList.toggle("menu-open",opened);$("#menuToggle").setAttribute("aria-expanded",String(opened))});$("#closeMenu").addEventListener("click",closeMenu);$("#sidebarBackdrop").addEventListener("click",closeMenu);
 $("#logoutButton").addEventListener("click",()=>signOut(auth));$("#drawerLogout").addEventListener("click",()=>signOut(auth));
@@ -142,3 +142,74 @@ function renderSliders(){$("#sliderCount").textContent=sliders.length+" sliders"
 $("#sliderImageFile").addEventListener("change",async e=>{const file=e.target.files?.[0];if(!file)return;try{$("#sliderUploadStatus").textContent="Uploading...";const url=await uploadBuilderImage(file,"trs-fashion-sliders",p=>$("#sliderUploadStatus").textContent="Uploading "+p+"%");$("#sliderImage").value=url;$("#sliderImagePreview").innerHTML='<img src="'+esc(url)+'" alt="Slider preview">';$("#sliderUploadStatus").textContent="Upload complete."}catch(err){console.error(err);$("#sliderUploadStatus").textContent=err.message}e.target.value=""});
 $("#sliderForm").addEventListener("submit",async e=>{e.preventDefault();if(!adminVerified)return;const btn=$("#sliderForm button[type=submit]");btn.disabled=true;btn.textContent="Saving...";try{let imageUrl=$("#sliderImage").value.trim();const file=$("#sliderImageFile").files?.[0];if(file){$("#sliderUploadStatus").textContent="Uploading banner...";imageUrl=await uploadBuilderImage(file,"trs-fashion-sliders",p=>$("#sliderUploadStatus").textContent="Uploading "+p+"%");$("#sliderImage").value=imageUrl;$("#sliderImageFile").value="";$("#sliderImagePreview").innerHTML='<img src="'+esc(imageUrl)+'" alt="Slider preview">';$("#sliderUploadStatus").textContent="Upload complete."}if(!imageUrl)throw new Error("Gallery থেকে ছবি নির্বাচন করুন অথবা Image URL দিন।");const id=$("#editSliderId").value,data={title:$("#sliderTitle").value.trim(),subtitle:$("#sliderSubtitle").value.trim(),image:imageUrl,buttonText:$("#sliderLinkText").value.trim(),link:$("#sliderLink").value.trim(),order:Math.max(0,Number($("#sliderOrder").value)||0),active:$("#sliderActive").value==="true",updatedAt:serverTimestamp()};if(id)await updateDoc(doc(db,"sliders",id),data);else{data.createdAt=serverTimestamp();await addDoc(collection(db,"sliders"),data)}$("#sliderForm").reset();$("#editSliderId").value="";$("#sliderOrder").value="0";$("#sliderImagePreview").innerHTML="<span>IMAGE PREVIEW</span>";$("#sliderUploadStatus").textContent="Choose a banner image from gallery or computer.";status("#sliderStatus","Slider saved successfully.");await loadSliders()}catch(err){console.error("Slider save failed:",err);status("#sliderStatus","Save failed: "+err.message)}finally{btn.disabled=false;btn.textContent="Save slider"}});
 $("#resetSliderButton").addEventListener("click",()=>{$("#sliderForm").reset();$("#editSliderId").value="";$("#sliderOrder").value="0";$("#sliderImagePreview").innerHTML="<span>IMAGE PREVIEW</span>";$("#sliderUploadStatus").textContent="Choose a banner image from gallery or computer.";status("#sliderStatus","")});
+
+/* Manage Shop: courier credentials and delivery pricing */
+let deliveryAreas=[];
+function renderDeliveryAreas(){
+ const box=$("#deliveryZoneList");if(!box)return;
+ $("#deliveryZoneCount").textContent=String(deliveryAreas.length);
+ box.innerHTML=deliveryAreas.length?deliveryAreas.map((a,i)=>'<div class="delivery-zone-row"><div class="delivery-zone-pin">⌖</div><div class="delivery-zone-info"><strong>'+esc(a.name)+'</strong><small>Delivery charge</small></div><label class="delivery-zone-charge"><span>৳</span><input type="number" min="0" step="1" value="'+Math.max(0,Number(a.charge)||0)+'" data-delivery-charge="'+i+'" aria-label="Delivery charge for '+esc(a.name)+'"></label><button type="button" class="delivery-delete-button" data-remove-delivery-area="'+i+'" aria-label="Remove '+esc(a.name)+'">×</button></div>').join(""):'<div class="delivery-zone-empty">এখনো কোনো delivery area যোগ করা হয়নি।</div>';
+}
+function updateDeliveryAreaLabel(){
+ const mode=$("#deliveryMode").value;
+ $("#deliveryAreaLabel").textContent=mode==="districts"?"District name":mode==="upazilas"?"Upazila / P.S. name":"Delivery Zone";
+ $("#deliveryAreaName").placeholder=mode==="districts"?"যেমন: ঢাকা":mode==="upazilas"?"যেমন: সাভার":"যেমন: ঢাকার ভিতরে";
+}
+async function loadDeliverySupport(){
+ try{
+  const [deliverySnap,courierSnap]=await Promise.all([getDoc(doc(db,"storeSettings","deliveryCharges")),getDoc(doc(db,"courierIntegrations","steadfast"))]);
+  const d=deliverySnap.exists()?deliverySnap.data():{};
+  $("#deliveryCodEnabled").checked=d.codEnabled!==false;
+  $("#deliveryNonRefundable").checked=d.nonRefundable===true;
+  $("#deliveryMode").value=["zones","districts","upazilas"].includes(d.mode)?d.mode:"zones";
+  $("#deliveryDefaultCharge").value=Number(d.defaultCharge??120);
+  deliveryAreas=Array.isArray(d.areas)?d.areas.filter(a=>a&&typeof a.name==="string").map(a=>({name:a.name,charge:Math.max(0,Number(a.charge)||0)})):[];
+  renderDeliveryAreas();updateDeliveryAreaLabel();
+  const c=courierSnap.exists()?courierSnap.data():{};
+  $("#steadfastEnabled").checked=c.enabled===true;
+  $("#steadfastEmail").value=c.email||"";
+  $("#steadfastPassword").value=c.password||"";
+  $("#steadfastApiKey").value=c.merchantApiKey||"";
+  $("#steadfastAppSecret").value=c.merchantAppSecret||"";
+  $("#courierStatusBadge").textContent=c.enabled?"Configured":"Not configured";
+  $("#courierStatusBadge").classList.toggle("is-active",c.enabled===true);
+  status("#courierSettingsStatus","");status("#deliverySettingsStatus","");
+ }catch(e){console.error("Delivery support load failed:",e);status("#deliverySettingsStatus","Load failed: "+e.message);status("#courierSettingsStatus","Load failed: "+e.message)}
+}
+$("#deliveryMode").addEventListener("change",updateDeliveryAreaLabel);
+$("#addDeliveryArea").addEventListener("click",()=>{
+ const name=$("#deliveryAreaName").value.trim(),charge=Number($("#deliveryAreaCharge").value);
+ if(!name){status("#deliverySettingsStatus","এলাকার নাম লিখুন।");$("#deliveryAreaName").focus();return}
+ if(!Number.isFinite(charge)||charge<0){status("#deliverySettingsStatus","সঠিক delivery charge লিখুন।");$("#deliveryAreaCharge").focus();return}
+ if(deliveryAreas.some(a=>a.name.toLowerCase()===name.toLowerCase())){status("#deliverySettingsStatus","এই area আগে থেকেই যোগ করা আছে।");return}
+ deliveryAreas.push({name,charge});$("#deliveryAreaName").value="";$("#deliveryAreaCharge").value="";renderDeliveryAreas();status("#deliverySettingsStatus","");
+});
+$("#deliveryZoneList").addEventListener("input",e=>{
+ const input=e.target.closest("[data-delivery-charge]");if(!input)return;
+ const index=Number(input.dataset.deliveryCharge);if(deliveryAreas[index])deliveryAreas[index].charge=Math.max(0,Number(input.value)||0);
+});
+$("#deliveryZoneList").addEventListener("click",e=>{
+ const button=e.target.closest("[data-remove-delivery-area]");if(!button)return;
+ deliveryAreas.splice(Number(button.dataset.removeDeliveryArea),1);renderDeliveryAreas();
+});
+$("#saveDeliverySettings").addEventListener("click",async()=>{
+ if(!adminVerified)return;const btn=$("#saveDeliverySettings");btn.disabled=true;btn.textContent="Saving...";
+ try{
+  const data={codEnabled:$("#deliveryCodEnabled").checked,nonRefundable:$("#deliveryNonRefundable").checked,mode:$("#deliveryMode").value,defaultCharge:Math.max(0,Number($("#deliveryDefaultCharge").value)||0),areas:deliveryAreas.map(a=>({name:a.name,charge:Math.max(0,Number(a.charge)||0)})),updatedAt:serverTimestamp()};
+  await setDoc(doc(db,"storeSettings","deliveryCharges"),data,{merge:true});
+  status("#deliverySettingsStatus","Delivery charges successfully updated.");
+ }catch(e){console.error("Delivery settings save failed:",e);status("#deliverySettingsStatus","Save failed: "+e.message)}
+ finally{btn.disabled=false;btn.textContent="Update Delivery Charges"}
+});
+$("#saveCourierSettings").addEventListener("click",async()=>{
+ if(!adminVerified)return;const btn=$("#saveCourierSettings");btn.disabled=true;btn.textContent="Saving...";
+ try{
+  const data={provider:"steadfast",enabled:$("#steadfastEnabled").checked,email:$("#steadfastEmail").value.trim(),password:$("#steadfastPassword").value,merchantApiKey:$("#steadfastApiKey").value.trim(),merchantAppSecret:$("#steadfastAppSecret").value.trim(),updatedAt:serverTimestamp()};
+  if(data.enabled&&(!data.email||!data.password||!data.merchantApiKey||!data.merchantAppSecret))throw new Error("Steadfast চালু করতে সব credential পূরণ করুন।");
+  await setDoc(doc(db,"courierIntegrations","steadfast"),data,{merge:true});
+  $("#courierStatusBadge").textContent=data.enabled?"Configured":"Disabled";$("#courierStatusBadge").classList.toggle("is-active",data.enabled);
+  status("#courierSettingsStatus","Steadfast settings securely saved.");
+ }catch(e){console.error("Courier settings save failed:",e);status("#courierSettingsStatus","Save failed: "+e.message)}
+ finally{btn.disabled=false;btn.textContent="Save Courier Settings"}
+});
+$("#refreshDeliverySupport").addEventListener("click",loadDeliverySupport);
